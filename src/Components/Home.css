@@ -1,0 +1,141 @@
+
+.wrapper {
+
+    position: relative;
+    width: 420px;
+    height: 680px;
+    border-radius: 30px;
+}
+
+.wrapper.home
+{
+    width: 420px;
+    background: rgb(239, 242, 249);
+}
+
+.title
+{
+    padding-top: 5px;
+    color:hwb(222 22% 14%);         
+    font-style: italic;  
+    font-size: 20px;     
+    margin-bottom: 30px; 
+    text-align: center;
+}
+
+.plus-icon
+{
+    color:hwb(222 22% 14%); 
+    position: center;
+    top: 10px;
+    right: 10px;
+    font-size: 20px;
+    cursor: pointer; 
+}
+
+.bottom-bar
+{
+    position: absolute;
+    width: 100%;
+    height: 50px;
+    bottom: 0;
+    left: 0;
+    background:  rgb(239, 242, 249);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 2px solid #ccc9c9;
+    border-radius: 0 0 30px 30px;
+}
+
+.bottom-icon {
+    font-size: 20px;
+    color: black; 
+    cursor: pointer;
+    transition: transform 0.1s,color 0.1s;
+}
+
+.bottom-icon:active {
+    color:hwb(222 22% 14%);  /* Cambia il colore durante il clic */
+}
+
+.idea-list {
+    
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 5px 0;
+    
+  }
+  
+  .idea-item {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 5px;
+    background-color: #f9f9f9;
+    font-size: 0.8em; /* Riduci la dimensione complessiva del testo */
+    height: 55px;
+  }
+  
+  .idea-image {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 8px;
+  }
+  
+  .idea-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .idea-title {
+    font-size: 1em;
+    margin: 0;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+  
+  .idea-description {
+    font-size: 0.8em;
+    margin: 2px 0;
+    line-height: 1;
+  }
+  
+  .idea-username {
+    font-size: 0.7em;
+    color: #666;
+  }
+
+  .pagination-controls {
+    position: absolute; /* Posizionamento assoluto */
+    top: 5px; /* Posiziona in alto */
+    left: 65px; /* Posiziona a sinistra */
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Spaziatura tra pulsanti e testo */
+  }
+  
+  .pagination-controls button {
+    padding: 5px 10px;
+    margin: 0 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+  }
+  
+  .pagination-controls button:disabled {
+    background-color: #eaeaea;
+    cursor: not-allowed;
+  }
+  
+  .pagination-controls span {
+    font-size: 1em;
+  }
+
+

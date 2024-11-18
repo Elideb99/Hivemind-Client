@@ -1,0 +1,79 @@
+import React, { useState } from 'react';
+import axios from "axios";
+import './ForgotPass.css';
+import './RegisterLogin.css';
+import {FaLock} from 'react-icons/fa';
+import { MdAlternateEmail } from "react-icons/md";
+import { useNavigate } from 'react-router-dom';
+
+
+
+
+function ForgotPass() {
+
+
+
+
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const navigate = useNavigate();
+
+    const goRegisterLogin = () => {
+        navigate('/registerlogin');
+    }
+
+    async function updatepass(event)
+    {
+        event.preventDefault();
+        try{
+            await axios.put("http://localhost:8080/forgotpass",
+            {
+                email : email,
+                password: password,
+            });
+
+            alert("Password modificata correttamente!");
+            navigate('/registerlogin');
+
+
+
+        } catch(err)
+        {
+            alert(err);
+        }
+    }
+  
+
+    return (
+      <div className='wrapper'>
+        <div className='form-box login'>
+                    <form action="">
+                        <h1>Forgot Password</h1>
+                        <div className="input-boxforgot">
+                            <input type="email" id="email" placeholder='Inserisci email'
+                            value={email} onChange={(event) => { setEmail(event.target.value);
+                            }} required />
+                            <MdAlternateEmail className='icon' />
+                            
+                        </div>
+                        <div className="input-boxforgot">
+                            <input type="password" id="password" placeholder='Inserisci password'
+                            value={password} onChange={(event) => { setPassword(event.target.value);
+                            }} required />
+                            <FaLock className='icon' />
+                        </div>
+                        <div className='buttonforgot-container'>
+                        <button type="button" class="cancel-button" onClick={goRegisterLogin}>ANNULLA</button>
+                        <button type="submit" class="confirm-button" onClick={updatepass}>CONFERMA</button>
+                        </div>
+                        
+
+
+                    
+                    </form>
+               
+            </div>
+      </div>
+    );
+  }
+  export default ForgotPass;
