@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useContext } from 'react';
 import './Home.css';
 import { FaPlus,FaHome,FaUser,FaThumbsUp, FaThumbsDown, FaComment } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import FilterButtons from './FilterButtons';
+import { AuthContext } from '../AuthContext';
+
 
 
 
@@ -14,6 +17,11 @@ function Home() {
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = ideas.slice(indexOfFirstItem, indexOfLastItem);
+  const [setFilteredIdeas] = useState([]);
+  const { user } = useContext(AuthContext);
+
+ 
+
 
   // Funzioni per cambiare pagina
   const nextPage = () => {
@@ -33,6 +41,88 @@ function Home() {
     navigate('/addidea');
 }
 
+const goToProfile=() =>
+{
+ /* navigate('/profilepage', {
+    state: { username: 'elideb', email: 'elideb@gmial.com', password: '1234' }, // Sostituisci con i dati reali
+  });*/
+  if (user) {
+    navigate('/profilepage', {
+      state: user, // Passa i dati del contesto
+    });
+} else {
+  alert('Devi essere loggato per accedere al profilo.');
+  navigate('/login'); // Reindirizza al login se non autenticato
+}
+}
+
+const handleComment=(idea) => {
+
+  navigate(`/commentpage`, {
+    state: { titolo:idea.titolo,descrizione: idea.descrizione, username: idea.username },
+  });
+}
+
+const handleFilterChange = (filterType) => {
+  if (filterType === 'popular') {
+      setFilteredIdeas(ideas.sort((a, b) => b.likes - a.likes));
+  } else if (filterType === 'unpopular') {
+      setFilteredIdeas(ideas.sort((a, b) => a.likes - b.likes));
+  }
+};
+
+const handleLike = (titolo) => {
+  fetch(`http://localhost:8080/like/${titolo}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Errore durante il like');
+      }
+      return response.json();
+    })
+    .then((updatedIdea) => {
+      // Aggiorna lo stato delle idee
+      setIdeas((prevIdeas) =>
+        prevIdeas.map((idea) =>
+          idea.titolo === titolo ? { ...idea, likes: updatedIdea.likes } // Aggiorna solo il campo necessario
+          : idea
+        )
+      );
+    })
+    .catch((error) => console.error('Errore:', error));
+};
+
+const handleDislike = (titolo) => {
+  fetch(`http://localhost:8080/dislike/${titolo}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+  })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error('Errore durante il dislike');
+      }
+      return response.json();
+    })
+    .then((updatedIdea) => {
+      // Aggiorna lo stato delle idee
+      setIdeas((prevIdeas) =>
+        prevIdeas.map((idea) =>
+          idea.titolo === titolo ? { ...idea, dislikes: updatedIdea.dislikes } // Aggiorna solo il campo necessario
+          : idea
+        )
+      );
+    })
+    .catch((error) => console.error('Errore:', error));
+};
+
+
+
 useEffect(() => {
   fetch('http://localhost:8080/ideadto/get-all') // Cambia con l'URL del tuo backend
     .then((response) => {
@@ -48,13 +138,45 @@ useEffect(() => {
 
 
 
-
-
     return (
       <div className="wrapper home">
-        <p className="title"></p> 
+        <p className="title">HiveMind</p> 
 
-      <div className="pagination-controls">
+
+        <div>
+            <FilterButtons onFilterChange={handleFilterChange} />
+            <div className="idea-list">
+            </div>
+        </div>
+
+      {currentItems.map((idea, index) => (
+  <div key={index} className="idea-item">
+    <img
+      src="./Images/user.png" // Immagine di default
+      alt="Default"
+      className="idea-image"
+    />
+    <div className="idea-content">
+      <h3 className="idea-title">{idea.titolo}</h3>
+      <p className="idea-description">{idea.descrizione}</p>
+      <p className="idea-username">By: {idea.username}</p>
+
+      <div className="idea-actions">
+        <button className="like-button"  onClick={() => handleLike(idea.titolo)}>
+          <FaThumbsUp /> Like ({idea.likes})
+        </button>
+        <button className="dislike-button" onClick={() => handleDislike(idea.titolo)}>
+          <FaThumbsDown /> Dislike ({idea.dislikes})
+        </button>
+        <button className="comment-button" onClick={() => handleComment(idea)}>
+          <FaComment /> Commento
+        </button>
+      </div>
+    </div>
+  </div>
+))}
+
+<div className="pagination-controls">
         <button onClick={prevPage} disabled={currentPage === 1}>
           Previous
         </button>
@@ -70,31 +192,11 @@ useEffect(() => {
       </div>
 
 
-        <div className="idea-list">
-        {ideas.map((idea, index) => (
-          <div key={index} className="idea-item">
-            <img
-              src="./Images/user.png" // Immagine di default
-              alt="Default"
-              className="idea-image"
-            />
-            <div className="idea-content">
-              <h3 className="idea-title">{idea.titolo}</h3>
-              <p className="idea-description">{idea.descrizione}</p>
-              <p className="idea-username">By: {idea.username}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-
-
-
 
         <div className="bottom-bar">
           <FaHome className="bottom-icon" onClick={()=> window.location.reload()} />
           <FaPlus className="plus-icon" onClick={goToAggiungiIdea} />
-          <FaUser className="bottom-icon" />
+          <FaUser className="bottom-icon" onClick={goToProfile}/>
         </div>
        
         </div>

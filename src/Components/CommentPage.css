@@ -1,0 +1,80 @@
+.comment-page {
+  padding: 20px;
+  max-width: 600px;
+  margin: auto;
+  font-family: Arial, sans-serif;
+}
+
+titoloc {
+  display: block; /* Per trattare l'elemento come blocco */
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 20px; /* Spazio sotto il titolo */
+  margin-top: -100px;
+}
+
+.idea-details {
+  border: 1px solid #ccc; /* Bordo per il rettangolo */
+  border-radius: 15px; /* Angoli arrotondati */
+  padding: 10px;
+  background-color: #f9f9f9; /* Colore di sfondo */
+  margin-bottom: 20px; /* Spazio tra il rettangolo e il box commento */
+}
+
+.idea-details h2 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+.idea-details p {
+  font-size: 16px;
+  color: #555;
+  margin: 5px 0; /* Margine tra i paragrafi */
+}
+
+.comment-box {
+  max-width: 700px;
+  height: 200px;
+  margin: 30px 0;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  margin-left: -30px;
+}
+
+
+
+.buttoninvia-container {
+    display: flex;  /* Usa flexbox per disporre gli elementi orizzontalmente */
+    justify-content: center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
+    gap: 10px;  /* Distanza tra i due bottoni */
+    margin-top: 0px;
+}
+
+.buttoninvia-container button {
+    flex: none; 
+    width: 180px;
+    height: 30px;
+    border:none;
+    outline:none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px rgba(0,0,0, .1);
+    cursor: pointer;
+    font-size: 16px;
+    color: #fff;
+}
+
+.conferma-button {
+    background: #2D4275;  /* Colore del bottone conferma */
+}
+
+.annulla-button {
+    background: #7F8FB8;  /* Colore del bottone annulla */
+}
+
+

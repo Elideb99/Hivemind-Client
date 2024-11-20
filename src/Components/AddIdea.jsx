@@ -1,8 +1,11 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import './AddIdea.css';
 import { FaHome,FaUser } from 'react-icons/fa';
 import './Home.css';
 import { useNavigate } from 'react-router-dom';
+import { AuthContext } from '../AuthContext';
+import axios from "axios";
+
 
 
 
@@ -11,6 +14,9 @@ function AddIdea()
     const navigate = useNavigate();
     const [titolo,setTitolo]=useState('');
     const[descrizione,setDescrizione]=useState('');
+
+    const { username } = useContext(AuthContext);
+  
 
     const handleInputChange=(event) => 
     {
@@ -22,22 +28,59 @@ function AddIdea()
         }
     };
 
+    const handleReset=() => {
+        setTitolo('');
+        setDescrizione('');
+    }
+
 
     const goHome = () => {
         navigate('/home');
+    }
+
+    async function addidea(event)
+    {
+        event.preventDefault();
+
+            // Controlla se lo username è presente
+            if (!username) {
+                alert("Devi essere loggato per aggiungere un'idea.");
+                return;
+            }
+
+        try{
+            await axios.put('http://localhost:8080/idea/add/${username}',
+            {
+                titolo: titolo,
+                descrizione: descrizione,
+                username: username,
+
+            });
+            alert("Idea aggiunta correttamente!");
+            setTitolo('');
+            setDescrizione('');
+
+        }
+        catch(err)
+        {
+            alert("Si è verificato un errore durante l'aggiunta dell'idea.");
+            console.error(err);
+        }
+
     }
 
 
        return (
            <div className='wrapper'>
             <p className="title-idea">Aggiungi la tua idea</p>
-            <img
-            src="./Images/user.png" 
-            alt="Add Idea"
-            className="addidea-image"
-             />
-  
 
+            <header className="header">
+            <div className="profile">
+            <img src="./Images/user.png" alt="User Icon" className="addidea-image" />
+           <p className="username">{username || "Ospite"}</p>
+           </div>
+          </header>
+            
             <div className="input-idea">
             <input type="text" id="titolo" placeholder='Inserisci titolo'
              value={titolo} onChange={(event) => { setTitolo(event.target.value);
@@ -55,8 +98,8 @@ function AddIdea()
                 <p className="char-counter">{descrizione.length}/400</p> {}
             </div>
             <div className='button-container'>
-            <button type="button" class="reset-button">RESET</button>
-            <button type="submit" class="confirm-button" >CONFERMA</button>
+            <button type="button" class="reset-button" onClick={handleReset}>RESET</button>
+            <button type="submit" class="confirm-button" onClick={addidea} >CONFERMA</button>
             </div>
             
 

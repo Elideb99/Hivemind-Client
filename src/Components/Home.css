@@ -9,8 +9,12 @@
 
 .wrapper.home
 {
-    width: 420px;
+    width: 700px;
     background: rgb(239, 242, 249);
+    flex-direction: column; /* Impostiamo un layout verticale */
+    padding-top: 0px;
+    position: relative;
+
 }
 
 .title
@@ -18,8 +22,8 @@
     padding-top: 5px;
     color:hwb(222 22% 14%);         
     font-style: italic;  
-    font-size: 20px;     
-    margin-bottom: 30px; 
+    font-size: px;     
+    margin-bottom: 2px; 
     text-align: center;
 }
 
@@ -40,11 +44,11 @@
     height: 50px;
     bottom: 0;
     left: 0;
-    background:  rgb(239, 242, 249);
+    background: hwb(222 94% 2%);
     display: flex;
     justify-content: space-around;
     align-items: center;
-    border-top: 2px solid #ccc9c9;
+    border-top: 2px solid hsl(0, 3%, 79%);
     border-radius: 0 0 30px 30px;
 }
 
@@ -60,24 +64,25 @@
 }
 
 .idea-list {
-    
     display: flex;
     flex-direction: column;
     gap: 2px;
-    margin: 5px 0;
-    
+    flex-grow: 1;
+    margin: -10px 0 0 0;
   }
   
   .idea-item {
+
     display: flex;
     align-items: center;
     border: 1px solid #ccc;
     border-radius: 8px;
-    padding: 5px;
+    padding: 3px;
     background-color: #f9f9f9;
     font-size: 0.8em; /* Riduci la dimensione complessiva del testo */
-    height: 55px;
+    height: 54px;
   }
+  
   
   .idea-image {
     width: 40px;
@@ -111,12 +116,14 @@
   }
 
   .pagination-controls {
-    position: absolute; /* Posizionamento assoluto */
-    top: 5px; /* Posiziona in alto */
-    left: 65px; /* Posiziona a sinistra */
+    position: absolute; /* Posizionamento relativo al wrapper */
+    bottom: 62px; /* Posiziona sopra la .bottom-bar */
+    left: 0;
+    width: 100%; /* Assicurati che occupi tutta la larghezza */
     display: flex;
-    align-items: center;
-    gap: 10px; /* Spaziatura tra pulsanti e testo */
+    justify-content: center; /* Allineamento centrale */
+    gap: 0px; /* Spazio tra pulsanti e testo */
+    padding-bottom: 2px; /* Spazio extra se necessario */
   }
   
   .pagination-controls button {
@@ -138,4 +145,103 @@
     font-size: 1em;
   }
 
+  
+  .idea-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 140px;
+  }
+  
+  .idea-actions button {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    font-size: 0.8em;
+    transition: background-color 0.2s ease;
+    margin-left: 5px;
+    margin-top: -20px;
+    margin-bottom:2px;
+  }
+  
+  .idea-actions button:hover {
+    background-color: #e0e0e0;
+  }
+  
+  .like-button {
+    color: #4caf50; /* Colore verde */
+  }
+  
+  .dislike-button {
+    color: #f44336; /* Colore rosso */
+  }
+  
+  .comment-button {
+    color: #2196f3; /* Colore blu */
+  }
+
+  .filter-buttons {
+    display: flex;
+    justify-content: right;
+    gap: 1px;
+    margin-bottom: 3px; /* Spazio tra i filtri e la lista */
+    margin-top: -9px; /* Riduci il margine superiore per spostarli verso l'alto */
+    position: relative; /* Opzionale, dipende dal layout */
+    top: -8px; 
+    right: 5px;
+    
+  }
+  
+  .filter-button {
+    padding: 3px 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: hwb(230 69% 0%);
+    cursor: pointer;
+    font-size: 0.7em;
+    transition: background-color 0.2s;
+    position: relative;
+}
+
+.filter-button:hover {
+    background-color: #e0e0e0;
+}
+
+.filter-dropdown {
+    display: none; /* Nasconde il menu dropdown di default */
+    position: absolute;
+    right: 0;
+    top: 25px;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.filter-dropdown button {
+    display: block;
+    width: 100%;
+    padding: 5px 10px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.8em;
+}
+
+.filter-dropdown button:hover {
+    background-color: #e0e0e0;
+}
+
+.filter-dropdown.show {
+    display: block; /* Mostra il menu dropdown */
+}
+
+
+  
 

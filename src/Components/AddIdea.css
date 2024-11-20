@@ -127,23 +127,34 @@ textarea
     background: #7F8FB8;
 }
 
-.addidea-image
-{
-    position: absolute; /* Posizionamento assoluto */
-    top: 10px; /* Distanza dal bordo superiore */
-    right: 10px; /* Distanza dal bordo destro */
-    max-width: 50px; /* Imposta la larghezza massima */
-    max-height: 50px; /* Imposta l'altezza massima */
-    width: auto; /* Imposta la larghezza in modo che rispetti le proporzioni */
-    height: 35px; /* Imposta l'altezza in modo che rispetti le proporzioni */
-    border-radius: 50%; /* Rende l'immagine rotonda */
-    object-fit: cover; /* Assicura che l'immagine non distorca */
-
-
-   
-
+/* Contenitore per immagine e username */
+.profile {
+    display: flex;
+    flex-direction: column; /* Dispone immagine e username in colonna */
+    align-items: center; /* Centra orizzontalmente gli elementi */
+    position: absolute; /* Per posizionare il contenitore in alto a destra */
+    top: 10px; /* Spaziatura dall'alto */
+    right: 10px; /* Spaziatura dal lato destro */
 }
 
+/* Stile per l'immagine */
+.addidea-image {
+    max-width: 35px; /* Imposta la larghezza massima */
+    max-height: 35px; /* Imposta l'altezza massima */
+    width: auto; /* Mantieni proporzioni */
+    height: auto; /* Mantieni proporzioni */
+    border-radius: 50%; /* Rende l'immagine rotonda */
+    object-fit: cover; /* Evita la distorsione */
+}
+
+/* Stile per lo username */
+.username {
+    margin-top: 5px; /* Spaziatura dall'immagine */
+    font-size: 11px;
+    color: hwb(0 25% 75%);
+    font-weight: bold;
+    text-align: center;
+}
 
 
 
