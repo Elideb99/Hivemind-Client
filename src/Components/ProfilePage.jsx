@@ -23,6 +23,11 @@ function ProfilePage() {
       setPasswordVisible(!passwordVisible); // Cambia lo stato della visibilità
     };
 
+    const goHome = () => {
+      navigate('/home');
+  }
+
+
     const handleLogout = () => {
         logout(); // Resetta il contesto
         alert("Logout effettuato con successo!");
@@ -33,14 +38,14 @@ const { username,password } = user || location.state || {}; // Ottieni i dati
 
 
   return (
-    <div className="profile-page">
+    <div className="wrapper profile">
 
-      <h1>Il tuo profilo</h1>
-      {logoutMessage && <div className="logout-success-message">{logoutMessage}</div>} 
-
+      <img src="./Images/user.png" alt="Profile Icon" className="profile-image" />
+      <h8>Profilo utente</h8>
+      <button class="close-button" onClick={goHome}>✖</button>
       <div className="profile-details">
-        <p><strong>Username:</strong> {username}</p>
-        <p><strong>Password:</strong>
+        <p><strong>Username: </strong> {username}</p>
+        <p><strong>Password: </strong>
         <span style={{ display: 'flex', alignItems: 'center' }}>
             {passwordVisible ? password : '********'} {/* Mostra o nascondi la password */}
             <span onClick={togglePasswordVisibility} style={{ cursor: 'pointer', marginLeft:'0px' }}>

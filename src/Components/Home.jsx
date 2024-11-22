@@ -1,6 +1,6 @@
 import { useEffect, useState, useContext } from 'react';
 import './Home.css';
-import { FaPlus,FaHome,FaUser,FaThumbsUp, FaThumbsDown, FaComment } from 'react-icons/fa';
+import { FaPlus,FaHome,FaUser,FaThumbsUp, FaThumbsDown, FaComment,FaCog } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import FilterButtons from './FilterButtons';
 import { AuthContext } from '../AuthContext';
@@ -9,6 +9,7 @@ import { AuthContext } from '../AuthContext';
 
 
 function Home() {
+  
   const navigate = useNavigate();
   const [ideas, setIdeas] = useState([]); 
   const [currentPage, setCurrentPage] = useState(1); // Stato per la pagina corrente
@@ -20,7 +21,10 @@ function Home() {
   const [setFilteredIdeas] = useState([]);
   const { user } = useContext(AuthContext);
 
- 
+  const [menuVisible, setMenuVisible] = useState(false); // Stato per il menu a tendina
+  const toggleMenu = () => setMenuVisible((prev) => !prev);
+
+
 
 
   // Funzioni per cambiare pagina
@@ -36,24 +40,22 @@ function Home() {
     }
   };
 
-
   const goToAggiungiIdea = () => {
     navigate('/addidea');
 }
 
+
 const goToProfile=() =>
 {
- /* navigate('/profilepage', {
-    state: { username: 'elideb', email: 'elideb@gmial.com', password: '1234' }, // Sostituisci con i dati reali
-  });*/
+
   if (user) {
     navigate('/profilepage', {
       state: user, // Passa i dati del contesto
     });
-} else {
+} /*else {
   alert('Devi essere loggato per accedere al profilo.');
   navigate('/login'); // Reindirizza al login se non autenticato
-}
+}*/
 }
 
 const handleComment=(idea) => {
@@ -69,6 +71,9 @@ const handleFilterChange = (filterType) => {
   } else if (filterType === 'unpopular') {
       setFilteredIdeas(ideas.sort((a, b) => a.likes - b.likes));
   }
+
+  setMenuVisible(false); // Nascondi il menu dopo il clic
+
 };
 
 const handleLike = (titolo) => {
@@ -138,16 +143,24 @@ useEffect(() => {
 
 
 
+
+
     return (
       <div className="wrapper home">
         <p className="title">HiveMind</p> 
 
+        <div className="filter-container">
+        <FaCog className="filter-icon" onClick={toggleMenu} />
+        {menuVisible && (
+  <div className={`filter-dropdown ${menuVisible ? 'show' : ''}`}>
+    <button onClick={() => handleFilterChange('popular')}>Filtra Popolari</button>
+    <button onClick={() => handleFilterChange('unpopular')}>Filtra Impopolari</button>
+    <button onClick={goToProfile}>Profilo</button>
+    <button onClick={goToAggiungiIdea}>Aggiungi Idea</button>
+  </div>
+)}
 
-        <div>
-            <FilterButtons onFilterChange={handleFilterChange} />
-            <div className="idea-list">
-            </div>
-        </div>
+      </div>
 
       {currentItems.map((idea, index) => (
   <div key={index} className="idea-item">
@@ -160,6 +173,7 @@ useEffect(() => {
       <h3 className="idea-title">{idea.titolo}</h3>
       <p className="idea-description">{idea.descrizione}</p>
       <p className="idea-username">By: {idea.username}</p>
+
 
       <div className="idea-actions">
         <button className="like-button"  onClick={() => handleLike(idea.titolo)}>
@@ -193,11 +207,7 @@ useEffect(() => {
 
 
 
-        <div className="bottom-bar">
-          <FaHome className="bottom-icon" onClick={()=> window.location.reload()} />
-          <FaPlus className="plus-icon" onClick={goToAggiungiIdea} />
-          <FaUser className="bottom-icon" onClick={goToProfile}/>
-        </div>
+    
        
         </div>
    

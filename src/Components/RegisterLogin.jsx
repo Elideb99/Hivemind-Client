@@ -50,7 +50,7 @@ function RegisterLogin() {
 
             if (res.data.message === "Login effettuato con successo!") {
                 alert("Login effettuato con successo!");
-                login(usernamelogin,passwordlogin); // Usa login per salvare lo stato dell'utente
+                login(usernamelogin,  passwordlogin); // Usa login per salvare lo stato dell'utente
                 navigate('/home');
             }
         } catch (err) {
@@ -66,11 +66,11 @@ function RegisterLogin() {
     };
 
     return (
-        <div className='wrapper'>
-            <div className='form-box login'>
+        
+            <div className='wrapper-login'>
                 {isRegistering ? (
                     <form onSubmit={save}>
-                        <h1>Sign up!</h1>
+                        <h7>Sign up!</h7>
                         <div className="input-boxsign">
                             <input
                                 type="email"
@@ -107,6 +107,7 @@ function RegisterLogin() {
                         </div>
                     </form>
                 ) : (
+                    
                     <form onSubmit={loginHandler}>
                         <div className='login-image'>
                             <img src="./Images/open-mind.png" alt="" />
@@ -142,7 +143,7 @@ function RegisterLogin() {
                     </form>
                 )}
             </div>
-        </div>
+        
     );
 }
 

@@ -13,7 +13,6 @@ function ForgotPass() {
 
 
 
-
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
@@ -45,10 +44,10 @@ function ForgotPass() {
   
 
     return (
-      <div className='wrapper'>
+      <div className='wrapper-forgotpass'>
         <div className='form-box login'>
                     <form action="">
-                        <h1>Forgot Password</h1>
+                        <h8>Forgot Password</h8>
                         <div className="input-boxforgot">
                             <input type="email" id="email" placeholder='Inserisci email'
                             value={email} onChange={(event) => { setEmail(event.target.value);

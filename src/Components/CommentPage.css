@@ -1,27 +1,57 @@
-.comment-page {
-  padding: 20px;
-  max-width: 600px;
-  margin: auto;
-  font-family: Arial, sans-serif;
+
+.wrapper.comment
+{
+  width: 1000px;
+  height: 670px;
+  background: hwb(228 86% 2%);
+  display: flex; /* Attiva Flexbox */
+  flex-direction: column; /* Dispone gli elementi verticalmente */
+  justify-content: center; /* Centra verticalmente */
+  align-items: center; /* Centra orizzontalmente */
+  padding-top: 0px;
+  margin-right: -1000px;
+  position: relative;
+  margin-left: -500px;
+
 }
 
 titoloc {
   display: block; /* Per trattare l'elemento come blocco */
-  font-size: 28px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 18px; /* Spazio sotto il titolo */
+  margin-top: -90px; /* muovere qua*/
+  margin-right: 770px;
+}
+
+titolop
+{
+  display: block; /* Per trattare l'elemento come blocco */
+  font-size: 16px;
   font-weight: bold;
   color: #333;
   text-align: center;
   margin-bottom: 20px; /* Spazio sotto il titolo */
-  margin-top: -100px;
+  margin-top: -60px;
+  margin-right: 816px;
+  margin-bottom: 10px;
+
 }
 
 .idea-details {
   border: 1px solid #ccc; /* Bordo per il rettangolo */
   border-radius: 15px; /* Angoli arrotondati */
-  padding: 10px;
-  background-color: #f9f9f9; /* Colore di sfondo */
-  margin-bottom: 20px; /* Spazio tra il rettangolo e il box commento */
+  padding: 8px;
+  height: 130px;
+  width: 920px;
+  background-color: white; /* Colore di sfondo */
+  margin-bottom: 80px; /* Spazio tra il rettangolo e il box commento */
+  margin-left: 80px;
+  margin-right: 80px;
+  margin-top: -17px;
 }
+
 
 .idea-details h2 {
   font-size: 24px;
@@ -38,13 +68,16 @@ titoloc {
 
 .comment-box {
   max-width: 700px;
-  height: 200px;
-  margin: 30px 0;
+  width: 480px;
+  height: 50px;
+  margin: 50px 0;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 15px;
-  margin-left: -30px;
+  margin-left: 400px;
+  margin-right:-500px;
+  margin-top: -80px;
 }
 
 
@@ -53,12 +86,13 @@ titoloc {
     display: flex;  /* Usa flexbox per disporre gli elementi orizzontalmente */
     justify-content: center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
     gap: 10px;  /* Distanza tra i due bottoni */
-    margin-top: 0px;
+    margin-top: -50px;
+    margin-right: -400px;
 }
 
 .buttoninvia-container button {
     flex: none; 
-    width: 180px;
+    width: 90px;
     height: 30px;
     border:none;
     outline:none;
@@ -67,14 +101,74 @@ titoloc {
     cursor: pointer;
     font-size: 16px;
     color: #fff;
+  
 }
 
 .conferma-button {
     background: #2D4275;  /* Colore del bottone conferma */
 }
 
-.annulla-button {
-    background: #7F8FB8;  /* Colore del bottone annulla */
+.comments-section {
+  margin-top: -40px;
+  display: flex;
+  flex-direction: column;
+  gap: -4px;
+
 }
+.comments
+{
+  max-width: 1000px;
+  height: 70px;
+  margin: 30px 0;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  margin-left: -460px;
+  margin-right: -500px;
+  background-color: white;
+  width: 920px;
+  margin-bottom: -29px;
+  
+
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+}
+
+
+
+.profilecomment {
+  display: flex;
+  flex-direction: column; /* Dispone immagine e username in colonna */
+  align-items: center; /* Centra orizzontalmente gli elementi */
+  position: absolute; /* Per posizionare il contenitore in alto a destra */
+  top: 10px; /* Spaziatura dall'alto */
+  right: 70px; /* Spaziatura dal lato destro */
+  left: -820px;
+}
+
+/* Stile per l'immagine */
+.comment-image {
+  max-width: 35px; /* Imposta la larghezza massima */
+  max-height: 35px; /* Imposta l'altezza massima */
+  width: auto; /* Mantieni proporzioni */
+  height: auto; /* Mantieni proporzioni */
+  border-radius: 50%; /* Rende l'immagine rotonda */
+  object-fit: cover; /* Evita la distorsione */
+}
+
+/* Stile per lo username */
+.usernamecomment {
+  margin-right: -77px;
+  margin-top: -24px; /* Spaziatura dall'immagine */
+  font-size: 11px;
+  color: hwb(0 25% 75%);
+  font-weight: bold;
+  text-align: center;
+}
+
 
 

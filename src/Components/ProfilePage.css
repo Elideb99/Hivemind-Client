@@ -1,22 +1,32 @@
-.profile-page {
-    padding: 20px;
-    max-width: 500px;
-    margin: auto;
-    font-family: Arial, sans-serif;
-    text-align: center;
-  }
-  
+
+
+.wrapper.profile
+{
+  width: 700px;
+  height: 400px;
+  background: hwb(228 86% 2%);
+  display: flex; /* Attiva Flexbox */
+  flex-direction: column; /* Dispone gli elementi verticalmente */
+  justify-content: center; /* Centra verticalmente */
+  align-items: center; /* Centra orizzontalmente */
+  padding-top: 0px;
+  margin-right: -1000px;
+  position: relative;
+  margin-left: 274px;
+
+}
+
+
   .profile-details {
     background-color: #f9f9f9;
     border: 1px solid #ccc;
     border-radius: 10px;
     padding: 10px;
     max-width: 300px;
-    margin-top: 15px;
+    margin-top: 30px;
+    margin-bottom: 10px;
     width: 400px;
-    height: 80px;
-   
-    
+    height: 90px;   
   }
   
   .profile-details p {
@@ -24,6 +34,7 @@
     font-size: 18px;
     color: #333;
     margin: 3px 0;
+    margin-left: 10px;
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -58,5 +69,34 @@
   .logout-button:hover {
     background-color: #cc0000;
   }
+
+  /* Stile per l'immagine */
+.profile-image {
+  margin-top:-40px;
+  margin-bottom: 5px;
+  max-width: 80px; /* Imposta la larghezza massima */
+  max-height: 80px; /* Imposta l'altezza massima */
+  width: auto; /* Mantieni proporzioni */
+  height: auto; /* Mantieni proporzioni */
+  border-radius: 50%; /* Rende l'immagine rotonda */
+  object-fit: cover; /* Evita la distorsione */
+}
+
+/* Stile per il pulsante di chiusura */
+.close-button {
+  position: absolute; /* Posizionamento assoluto */
+  top: 6px; /* Distanza dall'alto */
+  right: 14px; /* Distanza dal bordo destro */
+  background: none; /* Nessuno sfondo */
+  border: none; /* Nessun bordo */
+  font-size: 20px; /* Dimensione dell'icona */
+  color: #333; /* Colore dell'icona */
+  cursor: pointer; /* Cambia il puntatore quando si passa sopra */
+  transition: color 0.2s ease; /* Transizione sul colore */
+}
+
+.close-button:hover {
+  color: #ff4d4d; /* Cambia colore al passaggio del mouse */
+}
 
   

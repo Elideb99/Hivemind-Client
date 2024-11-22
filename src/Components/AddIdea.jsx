@@ -16,6 +16,8 @@ function AddIdea()
     const[descrizione,setDescrizione]=useState('');
 
     const { username } = useContext(AuthContext);
+
+
   
 
     const handleInputChange=(event) => 
@@ -49,16 +51,13 @@ function AddIdea()
             }
 
         try{
-            await axios.put('http://localhost:8080/idea/add/${username}',
+            await axios.put(`http://localhost:8080/idea/add/${username}`,
             {
                 titolo: titolo,
                 descrizione: descrizione,
-                username: username,
-
             });
             alert("Idea aggiunta correttamente!");
-            setTitolo('');
-            setDescrizione('');
+            handleReset();
 
         }
         catch(err)
@@ -71,13 +70,16 @@ function AddIdea()
 
 
        return (
-           <div className='wrapper'>
-            <p className="title-idea">Aggiungi la tua idea</p>
+        
+
+           <div className='wrapper addidea'>
+            <p className="title-idea">A cosa stai pensando?</p>
+            <button class="close-button" onClick={goHome}>✖</button>
 
             <header className="header">
             <div className="profile">
             <img src="./Images/user.png" alt="User Icon" className="addidea-image" />
-           <p className="username">{username || "Ospite"}</p>
+           <p className="username">{username ? username : "Ospite"}</p>
            </div>
           </header>
             
@@ -101,14 +103,6 @@ function AddIdea()
             <button type="button" class="reset-button" onClick={handleReset}>RESET</button>
             <button type="submit" class="confirm-button" onClick={addidea} >CONFERMA</button>
             </div>
-            
-
-            
-
-            <div className="bottom-bar">
-          <FaHome className="bottom-icon" onClick={goHome} />
-          <FaUser className="bottom-icon" />
-        </div>
        
            </div>
 

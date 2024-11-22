@@ -1,32 +1,73 @@
 .wrapper {
-
     position: relative;
-    width: 420px;
-    height: 640px;
+    width: 1200px; /* Aumentata larghezza */
+    height: auto;
     background: #BFD0FD;
     border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
+    overflow: hidden;
 }
+
 
 .wrapper .form-box
 {
     width: 100%;
     padding: 40px;
+}
+
+.wrapper-login
+{
+   position: relative;
+    width: 1150px; /* Aumentata larghezza */
+    height: auto;
+    background: #BFD0FD;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
+    overflow: hidden;
 
 }
 
+
+
+
 form h1{
-    font-size:28px;
+
+    
+        font-size: 28px;
+        text-align: center;
+        margin-top: 30px; /* Rimuove il margine superiore */
+        margin-bottom: 30px; /* Mantiene un piccolo spazio sotto */
+        position: relative; /* Aggiunto per ulteriore controllo */
+        top: -18px; /* Sposta leggermente verso l'alto */
+
+}
+
+
+form {
+    display: flex;
+    flex-direction: column; /* Posiziona gli input verticalmente */
+    align-items: center; /* Centra gli input orizzontalmente */
+}
+
+
+form h7{
+    font-size: 28px;
     text-align: center;
-    margin: 20px 0;
-   
+    margin-top: 90px; /* Aggiunto più spazio sopra */
+    margin-bottom: 20px; /* Aggiunto più spazio sotto */
+    position: relative;
+    top: -60px; /* Puoi regolare questo valore se necessario */
+    font-weight: bold; /* Rende il testo grassetto */
+    font-family: 'Arial', sans-serif; /* Lo stesso font di h1 */
+
 }
 
 form .input-box
 {
     position:relative;
-    width: 100%;
+    width: 600px;
     height: 60px;
-    margin:30px 0;
+    margin:10px 0;
     
 }
 
@@ -61,19 +102,27 @@ form .input-box
     font-size: 16px;
 }
 
+
+
+
+form {
+    display: flex;
+    flex-direction: column; /* Posiziona gli input verticalmente */
+    align-items: center; /* Centra gli input orizzontalmente */
+}
+
 form .input-boxsign
 {
     position:relative;
-    width: 100%;
+    width: 600px;
     height: 60px;
-    margin:30px 0;
+    margin:10px 0;
     
 }
 
-
 .input-boxsign input
 {
-    margin-top: 20px;
+    margin-top: -20px;
     width:100%;
     height:50%;
     background: transparent;
@@ -97,7 +146,7 @@ form .input-boxsign
 {
     position: absolute;
     right: 15px; 
-    top: 70%; 
+    top: 20%; 
     translate: 0 -50%;
     font-size: 16px;
 }
@@ -121,8 +170,7 @@ form .remember-forgot
 
 .remember-forgot a
 {
-    color: black;
-    margin: 0px 0 15px;
+    color: black;   
 }
 
 .remember-forgot a:hover
@@ -132,7 +180,9 @@ form .remember-forgot
 
 form button
 {
-    width: 100%;
+    position:relative;
+    width: 600px;
+    margin:10px 0;
     height: 45px;
     background:#2D4275;
     border:none;
@@ -149,7 +199,7 @@ form .register-link
 {
     font-size:14.5px;
     text-align: center;
-    margin:60px 0 15px;
+    margin:60px 0 20px;
 }
 
 
@@ -158,6 +208,7 @@ form .register-link
    color:black;
    text-decoration: none;
    font-weight: 600;
+
 }
 
 .register-link p a:hover
@@ -187,8 +238,10 @@ form .login-link
 }
 
 .login-image {
-    text-align: center;
-    margin-bottom: 10px; 
+   
+    margin-bottom: 5px; 
+    margin-top: 20px;
+   
 }
 
 .login-image img {
