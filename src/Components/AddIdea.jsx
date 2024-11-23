@@ -1,6 +1,5 @@
 import React, { useContext, useState } from 'react';
 import './AddIdea.css';
-import { FaHome,FaUser } from 'react-icons/fa';
 import './Home.css';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../AuthContext';

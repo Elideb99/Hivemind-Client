@@ -16,40 +16,40 @@
 }
 
 titoloc {
+  position: absolute;
+  margin-left: -790px;
   display: block; /* Per trattare l'elemento come blocco */
   font-size: 18px;
   font-weight: bold;
-  text-align: center;
-  margin-bottom: 18px; /* Spazio sotto il titolo */
-  margin-top: -90px; /* muovere qua*/
-  margin-right: 770px;
+  margin-bottom: 520px; /* Spazio sotto il titolo */
+  margin-right: -17px;
 }
 
 titolop
 {
+  position:absolute;
   display: block; /* Per trattare l'elemento come blocco */
   font-size: 16px;
   font-weight: bold;
   color: #333;
   text-align: center;
-  margin-bottom: 20px; /* Spazio sotto il titolo */
-  margin-top: -60px;
+  margin-top: -180px;
   margin-right: 816px;
-  margin-bottom: 10px;
 
 }
 
 .idea-details {
+  position: absolute;
   border: 1px solid #ccc; /* Bordo per il rettangolo */
   border-radius: 15px; /* Angoli arrotondati */
   padding: 8px;
   height: 130px;
   width: 920px;
   background-color: white; /* Colore di sfondo */
-  margin-bottom: 80px; /* Spazio tra il rettangolo e il box commento */
+  margin-bottom: 340px; /* Spazio tra il rettangolo e il box commento */
   margin-left: 80px;
   margin-right: 80px;
-  margin-top: -17px;
+  margin-top: -20px;
 }
 
 
@@ -57,7 +57,7 @@ titolop
   font-size: 24px;
   font-weight: bold;
   color: #444;
-  margin-bottom: 10px;
+ 
 }
 
 .idea-details p {
@@ -109,29 +109,31 @@ titolop
 }
 
 .comments-section {
-  margin-top: -40px;
+  margin-top: 750px; /* Aumenta il margine per spostare tutto più in basso */
   display: flex;
   flex-direction: column;
-  gap: -4px;
-
+  gap: 0px; /* Distanza tra i commenti */
+  align-items: flex-start; /* Allinea i commenti all'inizio */
 }
-.comments
-{
+
+
+.comments {
+  position: static;
   max-width: 1000px;
-  height: 70px;
-  margin: 30px 0;
+  height: auto; /* Adatta automaticamente l'altezza */
+  margin: 30px 0; /* Margini uniformi */
   padding: 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 15px;
-  margin-left: -460px;
-  margin-right: -500px;
-  background-color: white;
   width: 920px;
-  margin-bottom: -29px;
+  background-color: white;
+  margin-left: 0px;
+  margin-top: -170px;
   
-
 }
+
+
 
 .error-message {
   color: red;
@@ -168,6 +170,38 @@ titolop
   color: hwb(0 25% 75%);
   font-weight: bold;
   text-align: center;
+}
+
+.paginationc-controls {
+   position: absolute; /* Posizionamento relativo al wrapper */
+    bottom: 12px; /* Posiziona sopra la .bottom-bar */
+    left: 0;
+    width: 100%; /* Assicurati che occupi tutta la larghezza */
+    display: flex;
+    justify-content: center; /* Allineamento centrale */
+    gap: 0px; /* Spazio tra pulsanti e testo */
+    padding-bottom: 2px; /* Spazio extra se necessario */
+  
+}
+
+.paginationc-button {
+  padding: 5px 10px;
+  margin: 0 10px;
+  border: 1px solid #ccc;
+  background-color: #2D4275;
+  color: white;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+.paginationc-button:disabled {
+  background-color: #c9cad2;
+    cursor: not-allowed;
+}
+
+.paginationc-controls span {
+  font-size: 1em;
 }
 
 

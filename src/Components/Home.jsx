@@ -66,13 +66,34 @@ const handleComment=(idea) => {
 }
 
 const handleFilterChange = (filterType) => {
-  if (filterType === 'popular') {
+  /*if (filterType === 'popular') {
       setFilteredIdeas(ideas.sort((a, b) => b.likes - a.likes));
   } else if (filterType === 'unpopular') {
       setFilteredIdeas(ideas.sort((a, b) => a.likes - b.likes));
-  }
+  }*/
+  
+  let url = '';
+    if (filterType === 'popular') {
+      url = 'http://localhost:8080/popular'; // URL per ottenere le idee popolari
+    } else if (filterType === 'unpopular') {
+      url = 'http://localhost:8080/unpopular'; // URL per ottenere le idee impopolari
+    }
+
+    // Chiamata al backend per ottenere le idee filtrate
+    fetch(url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error('Errore nel recupero delle idee');
+        }
+        return response.json();
+      })
+      .then((data) => setIdeas(data)) // Aggiorna lo stato con i dati ricevuti
+      .catch((error) => console.error('Errore:', error));
 
   setMenuVisible(false); // Nascondi il menu dopo il clic
+  
+
+
 
 };
 
@@ -192,16 +213,16 @@ useEffect(() => {
 
 <div className="pagination-controls">
         <button onClick={prevPage} disabled={currentPage === 1}>
-          Previous
+          Precedente
         </button>
         <span>
-          Page {currentPage} of {Math.ceil(ideas.length / itemsPerPage)}
+          Pagina {currentPage} di {Math.ceil(ideas.length / itemsPerPage)}
         </span>
         <button
           onClick={nextPage}
           disabled={currentPage === Math.ceil(ideas.length / itemsPerPage)}
         >
-          Next
+          Successiva
         </button>
       </div>
 

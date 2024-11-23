@@ -111,14 +111,15 @@
     padding: 5px 10px;
     margin: 0 10px;
     border: 1px solid #ccc;
-    background-color: #f9f9f9;
-    border-radius: 4px;
+    background-color: #2D4275;
+    color: white;
+    border-radius: 15px;
     cursor: pointer;
     font-size: 0.9em;
   }
   
   .pagination-controls button:disabled {
-    background-color: #eaeaea;
+    background-color: #c9cad2;
     cursor: not-allowed;
   }
   

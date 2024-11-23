@@ -18,6 +18,16 @@ function CommentPage()
     const navigate = useNavigate();
     const { username } = useContext(AuthContext);
 
+    const [newComment, setNewComment] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const commentsPerPage = 5; // Numero massimo di commenti per pagina
+    const indexOfLastComment = currentPage * commentsPerPage;
+    const indexOfFirstComment = indexOfLastComment - commentsPerPage;
+    const currentComments = comments.slice(indexOfFirstComment, indexOfLastComment);
+
+
+
+
 
     const goHome = () => {
       navigate('/home');
@@ -43,37 +53,60 @@ function CommentPage()
       fetchComments();
   }, [titolo]);
 
-  const handleReset=() => {
-    setComments('');
-}
     
-  async function addComment(event)
-    {
-        event.preventDefault();
+async function addComment(event) {
+    event.preventDefault();
+  
+    // Controlla se lo username è presente
+    if (!username) {
+      alert("Devi essere loggato per aggiungere un commento");
+      return;
+    }
+  
+    // Controlla che il commento non sia vuoto
+    if (!newComment.trim()) {
+      alert("Il commento non può essere vuoto");
+      return;
+    }
+  
+    try {
+      // Effettua la richiesta al backend
+      await axios.put(`http://localhost:8080/commento/add/${titolo}`, {
+        testo: newComment, // Testo del nuovo commento
+        autore: username,  // Username dell'utente
+      });
+  
+      // Aggiorna la lista dei commenti localmente
+      setComments((prevComments) => [
+        ...prevComments,
+        { testo: newComment, autore: username },
+      ]);
+  
+      // Resetta il campo del nuovo commento
+      setNewComment("");
+      setCurrentPage(Math.ceil((comments.length + 1) / commentsPerPage)); // Vai all'ultima pagina
+      alert("Commento aggiunto correttamente!");
 
-            // Controlla se lo username è presente
-            if (!username) {
-                alert("Devi essere loggato per aggiungere un commento");
-                return;
-            }
+    } catch (err) {
+      alert("Si è verificato un errore durante l'aggiunta di un commento.");
+      console.error(err);
+    }
+  }
+  
+const totalPages = Math.ceil(comments.length / commentsPerPage);
 
-        try{
-            await axios.put(`http://localhost:8080/commento/add/${titolo}`,
-            {
-                comments: comments,
-                username: username,
-            });
-            alert("Commento aggiunto correttamente!");
-            handleReset();
+const handleNextPage = () => {
+  if (currentPage < totalPages) {
+    setCurrentPage(currentPage + 1);
+  }
+};
 
-        }
-        catch(err)
-        {
-            alert("Si è verificato un errore durante l'aggiunta di un commento.");
-            console.error(err);
-        }
+const handlePreviousPage = () => {
+  if (currentPage > 1) {
+    setCurrentPage(currentPage - 1);
+  }
+};
 
-    } 
 
     
 
@@ -96,7 +129,13 @@ function CommentPage()
             <p><strong>Descrizione:</strong> {descrizione}</p>
             <p><strong>By:</strong> {username}</p>
 
-            <textarea className="comment-box" placeholder="Scrivi un commento..."></textarea>
+            <textarea
+            className="comment-box"
+            placeholder="Scrivi un commento..."
+            value={newComment}
+             onChange={(e) => setNewComment(e.target.value)} // Aggiorna lo stato con il valore dell'input
+            ></textarea>
+
 
 <div className='buttoninvia-container'>
 <button type="button" class="conferma-button" onClick={addComment}>Invia</button>
@@ -104,24 +143,40 @@ function CommentPage()
           </div>
           <titolop>Commenti</titolop>
          
-            <div className="comments-section">
-          
-                {loading ? (
-                    <p>Caricamento commenti...</p>
-                ) : error ? (
-                    <p className="error-message">{error}</p>
-                ) : comments.length === 0 ? (
-                    <p>Non ci sono ancora commenti per questa idea.</p>
-                ) : (
-  
-                    comments.map((comment, index) => (
-                        <div key={index} className="comments">
-                            <p><strong>Autore:</strong> {comment.autore}</p>
-                            <p><strong>Testo:</strong> {comment.testo}</p>
-                        </div>
-                    ))
-                )}
-            </div>
+          <div className="comments-section">
+  {loading ? (
+    <p>Caricamento commenti...</p>
+  ) : error ? (
+    <p className="error-message">{error}</p>
+  ) : currentComments.length === 0 ? (
+    <p>Non ci sono ancora commenti per questa idea.</p>
+  ) : (
+    currentComments.map((comment, index) => (
+      <div key={index} className="comments">
+        <p><strong>Autore:</strong> {comment.autore}</p>
+        <p><strong>Testo:</strong> {comment.testo}</p>
+      </div>
+    ))
+  )}
+  {/* Controlli di navigazione */}
+  <div className="paginationc-controls">
+    <button 
+      className="paginationc-button" 
+      onClick={handlePreviousPage} 
+      disabled={currentPage === 1}
+    >
+      Precedente
+    </button>
+    <span>Pagina {currentPage} di {totalPages}</span>
+    <button 
+      className="paginationc-button" 
+      onClick={handleNextPage} 
+      disabled={currentPage === totalPages}
+    >
+      Successiva
+    </button>
+  </div>
+  </div>
 
           
 
