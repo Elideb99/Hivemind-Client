@@ -8,6 +8,7 @@ import axios from "axios";
 
 
 
+
 function AddIdea()
 {
     const navigate = useNavigate();
@@ -97,6 +98,7 @@ function AddIdea()
                 style={{ height: `${Math.min(100 + descrizione.length / 10, 300)}px` }}
                 required />
                 <p className="char-counter">{descrizione.length}/400</p> {}
+              
             </div>
             <div className='button-container'>
             <button type="button" class="reset-button" onClick={handleReset}>RESET</button>

@@ -1,5 +1,6 @@
 
 import './App.css';
+import React from 'react';
 import RegisterLogin from './Components/RegisterLogin';
 import Home from './Components/Home';
 import { BrowserRouter,Routes,Route } from "react-router-dom";

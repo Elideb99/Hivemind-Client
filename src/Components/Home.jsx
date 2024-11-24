@@ -1,9 +1,9 @@
 import { useEffect, useState, useContext } from 'react';
 import './Home.css';
-import { FaPlus,FaHome,FaUser,FaThumbsUp, FaThumbsDown, FaComment,FaCog } from 'react-icons/fa';
+import { FaThumbsUp, FaThumbsDown, FaComment,FaCog } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import FilterButtons from './FilterButtons';
 import { AuthContext } from '../AuthContext';
+import React from 'react';
 
 
 
@@ -18,7 +18,6 @@ function Home() {
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = ideas.slice(indexOfFirstItem, indexOfLastItem);
-  const [setFilteredIdeas] = useState([]);
   const { user } = useContext(AuthContext);
 
   const [menuVisible, setMenuVisible] = useState(false); // Stato per il menu a tendina

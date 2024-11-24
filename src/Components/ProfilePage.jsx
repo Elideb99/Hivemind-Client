@@ -15,7 +15,6 @@ function ProfilePage() {
     const location = useLocation();
     const navigate = useNavigate();
     const { user, logout } = useContext(AuthContext);
-    const [logoutMessage] = useState("");
     const [passwordVisible, setPasswordVisible] = useState(false);
 
 
