@@ -6,15 +6,17 @@
     border-radius: 30px;
 }
 
+
+
 .wrapper.addidea
 {
   width: 900px;
   height: 500px;
   background: hwb(228 86% 2%);
-  display: flex; /* Attiva Flexbox */
-  flex-direction: column; /* Dispone gli elementi verticalmente */
-  justify-content: center; /* Centra verticalmente */
-  align-items: center; /* Centra orizzontalmente */
+  display: flex;
+  flex-direction: column; 
+  justify-content: center; 
+  align-items: center; 
   padding-top: 0px;
   position: relative;
 }
@@ -24,12 +26,12 @@
 {
     margin-top: -5px;
     position: center;
-    display: block; /* Per trattare l'elemento come blocco */
-  font-size: 20px;
-  font-weight: bold;
-  text-align: center;
-  margin-right: 10px;
-  margin-bottom: -10px;
+    display: block; 
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 10px;
+    margin-bottom: -10px;
     
 }
 
@@ -53,23 +55,7 @@
 
 }
 
-textarea
-{
-    background-color: white; 
-    border-radius: 20px; 
-    padding: 10px; 
-    max-height:800px;
-    width: 600px; 
-    font-size: 16px; 
-    margin: 30px auto 0 auto;
-    border: none; 
-    outline: none; 
-    position: center;
-    left: 30px;
-    resize: none; 
-    overflow: hidden; 
-    transition: height 0.2s ease; 
-}
+
 
 
 .input-idea input::placeholder
@@ -82,16 +68,16 @@ textarea
     font-size: 14px;
     color: gray;
     margin-top: 2px;
-    margin-right: -650px;
+    margin-right: -670px;
     margin-bottom: 25px;
 
 }
 
 .button-container
 {
-    display: flex;  /* Usa flexbox per disporre gli elementi orizzontalmente */
-    justify-content:center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
-    gap: 10px;  /* Distanza tra i due bottoni */
+    display: flex; 
+    justify-content:center;  
+    gap: 10px;  
     margin-top: 20px;
 
 }
@@ -151,6 +137,7 @@ textarea
     font-weight: bold;
     text-align: center;
 }
+
 
 
 

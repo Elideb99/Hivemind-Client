@@ -65,12 +65,7 @@ const handleComment=(idea) => {
 }
 
 const handleFilterChange = (filterType) => {
-  /*if (filterType === 'popular') {
-      setFilteredIdeas(ideas.sort((a, b) => b.likes - a.likes));
-  } else if (filterType === 'unpopular') {
-      setFilteredIdeas(ideas.sort((a, b) => a.likes - b.likes));
-  }*/
-  
+ 
   let url = '';
     if (filterType === 'popular') {
       url = 'http://localhost:8080/popular'; // URL per ottenere le idee popolari
@@ -191,11 +186,15 @@ useEffect(() => {
     />
     <div className="idea-content">
       <h3 className="idea-title">{idea.titolo}</h3>
+      
       <p className="idea-description">{idea.descrizione}</p>
       <p className="idea-username">By: {idea.username}</p>
 
+      
 
       <div className="idea-actions">
+        
+
         <button className="like-button"  onClick={() => handleLike(idea.titolo)}>
           <FaThumbsUp /> Like ({idea.likes})
         </button>
@@ -224,10 +223,6 @@ useEffect(() => {
           Successiva
         </button>
       </div>
-
-
-
-    
        
         </div>
    

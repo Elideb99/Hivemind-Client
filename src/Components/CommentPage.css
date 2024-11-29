@@ -50,6 +50,7 @@ titolop
   margin-left: 80px;
   margin-right: 80px;
   margin-top: -20px;
+  
 }
 
 
@@ -64,18 +65,22 @@ titolop
   font-size: 16px;
   color: #555;
   margin: 5px 0; /* Margine tra i paragrafi */
+  overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
+  text-overflow: ellipsis;       /* Mostra "..." alla fine */
+  white-space: nowrap;           /* Evita che il testo vada a capo */
+  width: 300px;                   /* Adatta alla larghezza del contenitore */
+  display: block; 
 }
 
 .comment-box {
-  max-width: 700px;
-  width: 480px;
-  height: 50px;
+  width: 450px;
+  height: 70px;
   margin: 50px 0;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 15px;
-  margin-left: 400px;
+  margin-left: 430px;
   margin-right:-500px;
   margin-top: -80px;
 }
@@ -87,13 +92,13 @@ titolop
     justify-content: center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
     gap: 10px;  /* Distanza tra i due bottoni */
     margin-top: -50px;
-    margin-right: -400px;
+    margin-right: -430px;
 }
 
 .buttoninvia-container button {
     flex: none; 
     width: 90px;
-    height: 30px;
+    height: 23px;
     border:none;
     outline:none;
     border-radius: 40px;

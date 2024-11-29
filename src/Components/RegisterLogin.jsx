@@ -35,6 +35,7 @@ function RegisterLogin() {
                 password: password,
             });
             alert("Utente registrato correttamente!");
+            
         } catch (err) {
             alert(err);
         }

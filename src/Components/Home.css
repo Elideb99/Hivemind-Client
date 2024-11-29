@@ -34,6 +34,7 @@
 
 
 
+
 .idea-list {
     display: flex;
     flex-direction: column;
@@ -80,6 +81,11 @@
     line-height: 1.2;
     margin-top: 10px;
     margin-left: 400px;
+    overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
+    text-overflow: ellipsis;       /* Mostra "..." alla fine */
+    white-space: nowrap;           /* Evita che il testo vada a capo */
+    width: 300px;                   /* Adatta alla larghezza del contenitore */
+    display: block; 
   }
   
   .idea-description {
@@ -87,6 +93,11 @@
     margin: 2px 0;
     line-height: 1;
     margin-left: 400px;
+    overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
+    text-overflow: ellipsis;       /* Mostra "..." alla fine */
+    white-space: nowrap;           /* Evita che il testo vada a capo */
+    width: 300px;                   /* Adatta alla larghezza del contenitore */
+    display: block;  
   }
   
   .idea-username {
