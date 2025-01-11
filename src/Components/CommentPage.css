@@ -1,192 +1,236 @@
-
-.wrapper.comment
-{
-  width: 1000px;
-  height: 670px;
-  background: hwb(228 86% 2%);
-  display: flex; /* Attiva Flexbox */
-  flex-direction: column; /* Dispone gli elementi verticalmente */
-  justify-content: center; /* Centra verticalmente */
-  align-items: center; /* Centra orizzontalmente */
-  padding-top: 0px;
-  margin-right: -1000px;
-  position: relative;
-  margin-left: -500px;
-
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
-titoloc {
-  position: absolute;
-  margin-left: -790px;
-  display: block; /* Per trattare l'elemento come blocco */
+.top-barcomment {
+  width: 100vw;
+  height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.logo-link {
+  text-decoration: none;
+}
+
+.logo {
+  height: 50px;
+  max-width: 200px;
+  object-fit: contain;
+  margin: 0 auto;
+  transition: transform 0.3s ease-in-out;
+}
+
+.logo:hover {
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+h8 {
   font-size: 18px;
   font-weight: bold;
-  margin-bottom: 520px; /* Spazio sotto il titolo */
-  margin-right: -17px;
+  color: #333;
+  text-align: center;
 }
 
-titolop
-{
-  position:absolute;
-  display: block; /* Per trattare l'elemento come blocco */
+.profilecomment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: absolute;
+  left: 12px;
+}
+
+.comment-image {
+  max-width: 35px;
+  max-height: 35px;
+  border-radius: 50%;
+}
+
+.usernamecomment {
+  font-size: 12px;
+  color: hwb(0 25% 75%);
+  font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+  .profilecomment {
+    flex-direction: raw;
+    gap: 5px;
+  }
+
+  .usernamecomment {
+    font-size: 12px;
+  }
+
+  h8 {
+    font-size: 16px;
+  }
+}
+
+titolop {
   font-size: 16px;
   font-weight: bold;
   color: #333;
   text-align: center;
-  margin-top: -180px;
-  margin-right: 816px;
-
 }
 
 .idea-details {
-  position: absolute;
-  border: 1px solid #ccc; /* Bordo per il rettangolo */
-  border-radius: 15px; /* Angoli arrotondati */
-  padding: 8px;
-  height: 130px;
-  width: 920px;
-  background-color: white; /* Colore di sfondo */
-  margin-bottom: 340px; /* Spazio tra il rettangolo e il box commento */
-  margin-left: 80px;
-  margin-right: 80px;
-  margin-top: -20px;
-  
+  justify-content: space-between;
+  align-items: flex-start;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  padding: 15px;
+  background-color: white;
+  margin: 63px auto 10px;
+  width: 70vw;
+  box-sizing: border-box;
+  min-height: 200px;
+  overflow: hidden;
 }
 
+.content {
+  flex: 1;
+}
+
+.comment-box-container {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.comment-box {
+  width: 100%;
+  min-width: 150px;
+  height: 80px;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  resize: none;
+  margin-top: 20px;
+}
+
+@media screen and (max-width: 768px) {
+  .idea-details {
+    width: 90vw;
+  }
+}
 
 .idea-details h2 {
   font-size: 24px;
   font-weight: bold;
   color: #444;
- 
 }
 
 .idea-details p {
   font-size: 16px;
   color: #555;
-  margin: 5px 0; /* Margine tra i paragrafi */
-  overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
-  text-overflow: ellipsis;       /* Mostra "..." alla fine */
-  white-space: nowrap;           /* Evita che il testo vada a capo */
-  width: 300px;                   /* Adatta alla larghezza del contenitore */
-  display: block; 
+  margin: 5px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: auto;
+  display: block;
 }
 
-.comment-box {
-  width: 450px;
-  height: 70px;
-  margin: 50px 0;
-  padding: 10px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 15px;
-  margin-left: 430px;
-  margin-right:-500px;
-  margin-top: -80px;
+.idea-details .content {
+  flex: 2;
+  margin-right: 20px;
 }
 
-
+.idea-details .comment-box-container {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+}
 
 .buttoninvia-container {
-    display: flex;  /* Usa flexbox per disporre gli elementi orizzontalmente */
-    justify-content: center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
-    gap: 10px;  /* Distanza tra i due bottoni */
-    margin-top: -50px;
-    margin-right: -430px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .buttoninvia-container button {
-    flex: none; 
-    width: 90px;
-    height: 23px;
-    border:none;
-    outline:none;
-    border-radius: 40px;
-    box-shadow: 0 0 10px rgba(0,0,0, .1);
-    cursor: pointer;
-    font-size: 16px;
-    color: #fff;
-  
+  flex: none;
+  width: 90px;
+  height: 30px;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
+  cursor: pointer;
+  font-size: 16px;
+  color: #fff;
+  margin-top: -7px;
 }
 
 .conferma-button {
-    background: #2D4275;  /* Colore del bottone conferma */
+  background: #2D4275;
 }
 
 .comments-section {
-  margin-top: 750px; /* Aumenta il margine per spostare tutto più in basso */
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
-  gap: 0px; /* Distanza tra i commenti */
-  align-items: flex-start; /* Allinea i commenti all'inizio */
+  gap: 3px;
+  align-items: flex-start;
+  max-height: calc(100vh - 300px);
+  overflow-y: auto;
+  width: 70vw;
+  box-sizing: border-box;
 }
 
+@media screen and (max-width: 768px) {
+  .comments-section {
+    width: 90vw;
+  }
+}
 
 .comments {
-  position: static;
-  max-width: 1000px;
-  height: auto; /* Adatta automaticamente l'altezza */
-  margin: 30px 0; /* Margini uniformi */
+  width: 100%;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #ccc;
   border-radius: 15px;
-  width: 920px;
   background-color: white;
-  margin-left: 0px;
-  margin-top: -170px;
-  
 }
 
-
+@media screen and (max-width: 768px) {
+  .comments {
+    width: 90vw;
+  }
+}
 
 .error-message {
   color: red;
   font-weight: bold;
 }
 
-
-
-.profilecomment {
-  display: flex;
-  flex-direction: column; /* Dispone immagine e username in colonna */
-  align-items: center; /* Centra orizzontalmente gli elementi */
-  position: absolute; /* Per posizionare il contenitore in alto a destra */
-  top: 10px; /* Spaziatura dall'alto */
-  right: 70px; /* Spaziatura dal lato destro */
-  left: -820px;
-}
-
-/* Stile per l'immagine */
-.comment-image {
-  max-width: 35px; /* Imposta la larghezza massima */
-  max-height: 35px; /* Imposta l'altezza massima */
-  width: auto; /* Mantieni proporzioni */
-  height: auto; /* Mantieni proporzioni */
-  border-radius: 50%; /* Rende l'immagine rotonda */
-  object-fit: cover; /* Evita la distorsione */
-}
-
-/* Stile per lo username */
-.usernamecomment {
-  margin-right: -77px;
-  margin-top: -24px; /* Spaziatura dall'immagine */
-  font-size: 11px;
-  color: hwb(0 25% 75%);
-  font-weight: bold;
-  text-align: center;
-}
-
 .paginationc-controls {
-   position: absolute; /* Posizionamento relativo al wrapper */
-    bottom: 12px; /* Posiziona sopra la .bottom-bar */
-    left: 0;
-    width: 100%; /* Assicurati che occupi tutta la larghezza */
-    display: flex;
-    justify-content: center; /* Allineamento centrale */
-    gap: 0px; /* Spazio tra pulsanti e testo */
-    padding-bottom: 2px; /* Spazio extra se necessario */
-  
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: #f5f5f5;
+  padding: 10px 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 10;
 }
 
 .paginationc-button {
@@ -202,12 +246,9 @@ titolop
 
 .paginationc-button:disabled {
   background-color: #c9cad2;
-    cursor: not-allowed;
+  cursor: not-allowed;
 }
 
 .paginationc-controls span {
   font-size: 1em;
 }
-
-
-

@@ -47,16 +47,16 @@ function ForgotPass() {
       <div className='wrapper-forgotpass'>
         <div className='form-box login'>
                     <form action="">
-                        <h8>Forgot Password</h8>
+                        <h8>Password dimenticata?</h8>
                         <div className="input-boxforgot">
-                            <input type="email" id="email" placeholder='Inserisci email'
+                            <input type="email" id="email" placeholder='Inserisci nuova email'
                             value={email} onChange={(event) => { setEmail(event.target.value);
                             }} required />
                             <MdAlternateEmail className='icon' />
                             
                         </div>
                         <div className="input-boxforgot">
-                            <input type="password" id="password" placeholder='Inserisci password'
+                            <input type="password" id="password" placeholder='Inserisci nuova password'
                             value={password} onChange={(event) => { setPassword(event.target.value);
                             }} required />
                             <FaLock className='icon' />

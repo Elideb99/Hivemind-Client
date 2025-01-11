@@ -1,246 +1,245 @@
-
-.wrapper {
-
-     position: relative;
-     width: 100%; /* Cambia da una dimensione fissa come 1200px */
-     max-width: 1460px; /* Per evitare che cresca troppo su schermi grandi */
-    height: auto;
-    background: #c9d4f2;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
-    overflow: hidden;
-    
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
 }
 
-.wrapper.home
-{
-    width: 1300px;
-    background: hwb(228 86% 2%);
-    flex-direction: column; /* Impostiamo un layout verticale */
-    padding-top: 0px;
-    position: relative;
-
+.top-bar {
+  width: 100vw;
+  height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 0 63px;
 }
 
-.title
-{
-    padding-top: 5px;
-    color:hwb(222 22% 14%);         
-    font-style: italic;  
-    font-size: 18px;     
-    margin-bottom: 2px; 
-    text-align: center;
+.logo {
+  height: 50px;
+  max-width: 200px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
-
-
+.main-content {
+  width: 100vw;
+  padding: 2px 10px;
+  background-color: #f5f5f5;
+  min-height: calc(100vh - 60px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-bottom: 60px;
+}
 
 .idea-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    flex-grow: 1;
-    margin: -10px 0 0 0;
-    
-  }
-  
-  .idea-item {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+}
 
-    display: flex;
-    align-items: center;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 3px;
-    background-color: #f9f9f9;
-    font-size: 0.8em; /* Riduci la dimensione complessiva del testo */
-    height: 57px;
-    
-    
-  }
-  
-  
-  .idea-image {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    margin-right: -390px;
-    margin-left: 250px;
-    
-  }
-  
-  .idea-content {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  
-  .idea-title {
-    font-size: 1.1em;
-    margin: 0;
-    font-weight: bold;
-    line-height: 1.2;
-    margin-top: 10px;
-    margin-left: 400px;
-    overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
-    text-overflow: ellipsis;       /* Mostra "..." alla fine */
-    white-space: nowrap;           /* Evita che il testo vada a capo */
-    width: 300px;                   /* Adatta alla larghezza del contenitore */
-    display: block; 
-  }
-  
-  .idea-description {
-    font-size: 1em;
-    margin: 2px 0;
-    line-height: 1;
-    margin-left: 400px;
-    overflow: hidden;              /* Nasconde il contenuto che supera i limiti */
-    text-overflow: ellipsis;       /* Mostra "..." alla fine */
-    white-space: nowrap;           /* Evita che il testo vada a capo */
-    width: 300px;                   /* Adatta alla larghezza del contenitore */
-    display: block;  
-  }
-  
-  .idea-username {
-    font-size: 0.9em;
-    color: #666;
-    margin-bottom: 6px;
-    margin-left: 400px;
-  }
+.idea-item {
+  width: 100%;
+  max-width: 800px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  flex-direction: row;
+  align-items: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
 
-  .pagination-controls {
-    position: absolute; /* Posizionamento relativo al wrapper */
-    bottom: 12px; /* Posiziona sopra la .bottom-bar */
-    left: 0;
-    width: 100%; /* Assicurati che occupi tutta la larghezza */
-    display: flex;
-    justify-content: center; /* Allineamento centrale */
-    gap: 0px; /* Spazio tra pulsanti e testo */
-    padding-bottom: 2px; /* Spazio extra se necessario */
-  }
-  
-  .pagination-controls button {
-    padding: 5px 10px;
-    margin: 0 10px;
-    border: 1px solid #ccc;
-    background-color: #2D4275;
-    color: white;
-    border-radius: 15px;
-    cursor: pointer;
-    font-size: 0.9em;
-  }
-  
-  .pagination-controls button:disabled {
-    background-color: #c9cad2;
-    cursor: not-allowed;
-  }
-  
-  .pagination-controls span {
-    font-size: 1em;
-  }
+.idea-item:hover {
+  box-shadow: 0 6px 15px rgba(18, 20, 76, 0.5);
+}
 
-  
-  .idea-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-left: 900px;
-  }
-  
-  .idea-actions button {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    padding: 3px 10px;
-    border: none;
-    border-radius: 5px;
-    background-color: #f0f0f0;
-    cursor: pointer;
-    font-size: 0.8em;
-    transition: background-color 0.2s ease;
-    margin-left: 20px;
-    margin-top: -40px;
-    margin-bottom:18px;
-  }
-  
-  .idea-actions button:hover {
-    background-color: #e0e0e0;
-  }
-  
-  .like-button {
-    color: #4caf50; /* Colore verde */
-  }
-  
-  .dislike-button {
-    color: #f44336; /* Colore rosso */
-  }
-  
-  .comment-button {
-    color: #2196f3; /* Colore blu */
-  }
+.idea-image {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+}
 
- 
+.idea-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
 
-  
+.idea-title {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.idea-description {
+  font-size: 0.9rem;
+  color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 300px;
+  display: block;
+}
+
+.idea-username {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.idea-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  align-self: flex-end;
+}
+
+.idea-actions button {
+  padding: 5px 15px;
+  font-size: 0.8rem;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.like-button {
+  background-color: #4caf50;
+  color: white;
+}
+
+.dislike-button {
+  background-color: #f44336;
+  color: white;
+}
+
+.comment-button {
+  background-color: #2196f3;
+  color: white;
+}
+
+.like-button:hover,
+.dislike-button:hover,
+.comment-button:hover {
+  opacity: 0.9;
+}
+
+.pagination-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  padding: 0 20px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.pagination-controls button {
+  padding: 5px 15px;
+  margin: 0 5px;
+  border: 1px solid #ccc;
+  background-color: #2D4275;
+  color: white;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 0.9em;
+  transition: background-color 0.3s ease;
+}
+
+.pagination-controls button:hover {
+  background-color: #4a5e93;
+}
+
+.pagination-controls button:disabled {
+  background-color: #c9cad2;
+  cursor: not-allowed;
+}
+
+.pagination-controls span {
+  font-size: 1em;
+  color: #333;
+}
 
 .filter-button:hover {
-    background-color: #e0e0e0;
+  background-color: #e0e0e0;
 }
 
 .filter-dropdown {
-    display: none; /* Nasconde il menu dropdown di default */
-    position: absolute;
-    right: 0;
-    top: 25px;
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    z-index: 1000;
-}
-
-.filter-dropdown button {
-    display: block;
-    width: 100%;
-    padding: 5px 10px;
-    border: none;
-    background: none;
-    text-align: left;
-    cursor: pointer;
-    font-size: 0.8em;
-}
-
-.filter-dropdown button:hover {
-    background-color: #e0e0e0;
-}
-
-.filter-dropdown.show {
-    display: block; /* Mostra il menu dropdown */
-}
-
-.filter-container {
-  position: relative; /* Necessario per posizionare il menu a tendina */
-  display: inline-block; /* Mantiene la struttura compatta */
-  margin-left: 1200px;
-  margin-top: -25px;
-  right: -60px;
-  top: -15px;
-  margin-bottom: 0px;
-  
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 200;
 }
 
 .filter-icon {
-  font-size: 27px; /* Dimensione dell'icona */
-  color: black;
+  font-size: 27px;
+  color: #2D4275;
   cursor: pointer;
   transition: transform 0.2s;
- 
 }
 
 .filter-icon:hover {
   color: #555;
-  transform: rotate(20deg); /* Effetto di rotazione quando si passa sopra */
+  transform: rotate(20deg);
 }
 
+.filter-dropdown.show {
+  display: block;
+}
 
+.filter-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 5px 10px;
+  border: none;
+  background: none;
+  text-align:left;
+  cursor: pointer;
+  font-size: 0.8em;
+}
 
-  
+.filter-dropdown button:hover {
+  background-color: #e0e0e0;
+}
 
+.filter-container {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+
+.filter-icon {
+  font-size: 27px;
+  color: #2D4275;
+  cursor: pointer;
+  transition: transform 0.2s;
+}

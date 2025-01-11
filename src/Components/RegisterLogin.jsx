@@ -91,6 +91,7 @@ function RegisterLogin() {
                                 required
                             />
                             <FaUser className='icon' />
+
                         </div>
                         <div className="input-boxsign">
                             <input

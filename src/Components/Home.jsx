@@ -159,14 +159,14 @@ useEffect(() => {
 
 
 
-
-    return (
-      <div className="wrapper home">
-        <p className="title">HiveMind</p> 
-
-        <div className="filter-container">
-        <FaCog className="filter-icon" onClick={toggleMenu} />
-        {menuVisible && (
+return (
+<div>
+{/* Barra superiore */}
+<div className="top-bar">
+  <img src="./Images/open-mind.png" alt="HiveMind Logo" className="logo" onClick={() => window.location.reload()}/>
+  <div className="filter-container">
+    <FaCog className="filter-icon" onClick={toggleMenu} />
+    {menuVisible && (
   <div className={`filter-dropdown ${menuVisible ? 'show' : ''}`}>
     <button onClick={() => handleFilterChange('popular')}>Filtra Popolari</button>
     <button onClick={() => handleFilterChange('unpopular')}>Filtra Impopolari</button>
@@ -174,40 +174,39 @@ useEffect(() => {
     <button onClick={goToAggiungiIdea}>Aggiungi Idea</button>
   </div>
 )}
+  </div>
+</div>
 
-      </div>
 
-      {currentItems.map((idea, index) => (
-  <div key={index} className="idea-item">
-    <img
-      src="./Images/user.png" // Immagine di default
-      alt="Default"
-      className="idea-image"
-    />
-    <div className="idea-content">
-      <h3 className="idea-title">{idea.titolo}</h3>
-      
-      <p className="idea-description">{idea.descrizione}</p>
-      <p className="idea-username">By: {idea.username}</p>
+{/* Contenuto principale */}
+<div className="main-content">
+  {currentItems.map((idea, index) => (
+    <div key={index} className="idea-item">
+      <img
+        src="./Images/user.png" // Immagine di default
+        alt="Default"
+        className="idea-image"
+      />
+      <div className="idea-content">
+        <h3 className="idea-title">{idea.titolo}</h3>
+        <p className="idea-description">{idea.descrizione}</p>
+        <p className="idea-username">By: {idea.username}</p>
 
-      
-
-      <div className="idea-actions">
         
-
-        <button className="like-button"  onClick={() => handleLike(idea.titolo)}>
-          <FaThumbsUp /> Like ({idea.likes})
-        </button>
-        <button className="dislike-button" onClick={() => handleDislike(idea.titolo)}>
-          <FaThumbsDown /> Dislike ({idea.dislikes})
-        </button>
-        <button className="comment-button" onClick={() => handleComment(idea)}>
-          <FaComment /> Commento
-        </button>
+        <div className="idea-actions">
+          <button className="like-button" onClick={() => handleLike(idea.titolo)}>
+            <FaThumbsUp /> Like ({idea.likes})
+          </button>
+          <button className="dislike-button" onClick={() => handleDislike(idea.titolo)}>
+            <FaThumbsDown /> Dislike ({idea.dislikes})
+          </button>
+          <button className="comment-button" onClick={() => handleComment(idea)}>
+            <FaComment /> Commento
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-))}
+  ))}
 
 <div className="pagination-controls">
         <button onClick={prevPage} disabled={currentPage === 1}>
@@ -223,9 +222,9 @@ useEffect(() => {
           Successiva
         </button>
       </div>
-       
-        </div>
+       </div>
+        </div> 
    
     );
-  }
+  };
   export default Home;

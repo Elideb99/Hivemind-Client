@@ -1,262 +1,154 @@
-.wrapper {
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #c9d4f2;
+    color: #333;
+}
+
+.wrapper, .wrapper-login {
     position: relative;
-    width: 1200px; /* Aumentata larghezza */
-    height: auto;
-    background: #BFD0FD;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
+    right: 60px;
+    max-width: 1200px;
+    width: 140%;
+    height: 580px;
+    margin: 50px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     overflow: hidden;
 }
-
-
-.wrapper .form-box
-{
-    width: 100%;
-    padding: 40px;
-}
-
-.wrapper-login
-{
-   position: relative;
-    width: 1150px; /* Aumentata larghezza */
-    height: auto;
-    background: #BFD0FD;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
-    overflow: hidden;
-
-}
-
-
-
-
-form h1{
-
-    
-        font-size: 28px;
-        text-align: center;
-        margin-top: 30px; /* Rimuove il margine superiore */
-        margin-bottom: 30px; /* Mantiene un piccolo spazio sotto */
-        position: relative; /* Aggiunto per ulteriore controllo */
-        top: -18px; /* Sposta leggermente verso l'alto */
-
-}
-
 
 form {
     display: flex;
-    flex-direction: column; /* Posiziona gli input verticalmente */
-    align-items: center; /* Centra gli input orizzontalmente */
+    flex-direction: column;
+    align-items: center;
 }
 
-
-form h7{
-    font-size: 28px;
-    text-align: center;
-    margin-top: 90px; /* Aggiunto più spazio sopra */
-    margin-bottom: 20px; /* Aggiunto più spazio sotto */
-    position: relative;
-    top: -60px; /* Puoi regolare questo valore se necessario */
-    font-weight: bold; /* Rende il testo grassetto */
-    font-family: 'Arial', sans-serif; /* Lo stesso font di h1 */
-
+form h1 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: -5px;
+    margin-bottom: 30px;
+    color: #2D4275;
 }
 
-form .input-box
-{
-    position:relative;
-    width: 600px;
-    height: 60px;
-    margin:10px 0;
-    
-}
-
-.input-box input
-{
+h7 {
+    font-size: 27px;
+    font-weight: 600;
     margin-top: 10px;
-    width:100%;
-    height:50%;
-    background: transparent;
-    border:none;
-    outline: none;
-    border: 2px solid rgba(255,255,255, .1);
-    border-radius: 40px;
+    margin-bottom: 30px;
+    color: #2D4275;
+}
+
+form .input-box, form .input-boxsign {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 15px 0;
+}
+
+.input-box input, .input-boxsign input {
+    width: 100%;
+    height: 50px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 15px;
     font-size: 16px;
-    color: black;
-    padding:20px 45px 20px 20px;
+    background: #f9f9f9;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.input-box input:focus, .input-boxsign input:focus {
+    border-color: #2D4275;
     background: #fff;
- 
+    box-shadow: 0 0 5px rgba(45, 66, 117, 0.2);
 }
 
-.input-box input::placeholder
-{
-    color: black;
-}
-
-.input-box .icon
-{
+.input-box .icon, .input-boxsign .icon {
     position: absolute;
-    right: 15px; 
-    top: 50%; 
-    translate: 0 -50%;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #aaa;
+}
+
+form button {
+    width: 100%;
+    max-width: 600px;
+    padding: 12px;
     font-size: 16px;
-}
-
-
-
-
-form {
-    display: flex;
-    flex-direction: column; /* Posiziona gli input verticalmente */
-    align-items: center; /* Centra gli input orizzontalmente */
-}
-
-form .input-boxsign
-{
-    position:relative;
-    width: 600px;
-    height: 60px;
-    margin:10px 0;
-    
-}
-
-.input-boxsign input
-{
-    margin-top: -20px;
-    width:100%;
-    height:50%;
-    background: transparent;
-    border:none;
-    outline: none;
-    border: 2px solid rgba(255,255,255, .1);
-    border-radius: 40px;
-    font-size: 16px;
-    color: black;
-    padding:20px 45px 20px 20px;
-    background: #fff;
- 
-}
-
-.input-boxsign input::placeholder
-{
-    color: black;
-}
-
-.input-boxsign .icon
-{
-    position: absolute;
-    right: 15px; 
-    top: 20%; 
-    translate: 0 -50%;
-    font-size: 16px;
-}
-
-
-
-
-form .remember-forgot
-{
-    display: flex;
-    justify-content: space-around;
-    font-size: 14.5px;
-    margin: 0 15px;
-}
-
-
-.remember-forgot label input
-{
-    color: black;
-}
-
-.remember-forgot a
-{
-    color: black;   
-}
-
-.remember-forgot a:hover
-{
-    text-decoration: underline;
-}
-
-form button
-{
-    position:relative;
-    width: 600px;
-    margin:10px 0;
-    height: 45px;
-    background:#2D4275;
-    border:none;
-    outline:none;
-    border-radius: 40px;
-    box-shadow: 0 0 10px rgba(0,0,0, .1);
-    cursor: pointer;
-    font-size: 16px;
+    background: #2D4275;
     color: #fff;
-    margin: 10px 0 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 30px;
 }
 
-form .register-link
-{
-    font-size:14.5px;
-    text-align: center;
-    margin:60px 0 20px;
+form button:hover {
+    background: #1B2C59;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-
-.register-link p a
-{
-   color:black;
-   text-decoration: none;
-   font-weight: 600;
-
+.register-link a, .login-link a, .remember-forgot a {
+    color: #2D4275;
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
 }
 
-.register-link p a:hover
-{
+.register-link a:hover, .login-link a:hover, .remember-forgot a:hover {
     text-decoration: underline;
-    
 }
 
-form .login-link
-{
-    font-size:14.5px;
+form .login-link {
+    font-size: 14.5px;
     text-align: center;
-    margin:10px 0 15px;
-}
-
-.login-link p a
-{
-    color:black;
-   text-decoration: none;
-   font-weight: 600;
-
-}
-
-.login-link p a:hover
-{
-    text-decoration: underline; 
-}
-
-.login-image {
-   
-    margin-bottom: -10px; 
-    margin-top: 25px;
-   
+    margin: 7px 0 20px;
 }
 
 .login-image img {
-    width: 120px; 
-    height: auto; 
-    display: inline-block;
+    width: 100px;
+    height: auto;
+    margin: 10px auto;
+    display: block;
 }
 
-
-.login-button 
-{
-    background: 818A9F;
+form .remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    margin: 5px 15px px;
 }
 
+form .register-link {
+    font-size: 14.5px;
+    text-align: center;
+    margin: 70px 0 20px;
+}
 
+@media (max-width: 768px) {
+    .wrapper, .wrapper-login {
+        padding: 15px;
+        margin: 20px auto;
+    }
 
+    form h1 {
+        font-size: 20px;
+    }
 
+    form .input-box, form .input-boxsign {
+        width: 90%;
+    }
 
+    form button {
+        width: 90%;
+    }
+}

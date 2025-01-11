@@ -32,29 +32,41 @@ function ProfilePage() {
         alert("Logout effettuato con successo!");
         navigate('/registerlogin');
       };
+
+   
     
 const { username,password } = user || location.state || {}; // Ottieni i dati
 
 
   return (
-    <div className="wrapper profile">
 
-      <img src="./Images/user.png" alt="Profile Icon" className="profile-image" />
+  <div>
+
+<div className="top-barp">
+  <img src="./Images/open-mind.png" alt="HiveMind Logo" className="logo" onClick={goHome} />
+  </div>
+  <div className="main-content">
+  <img src="./Images/user.png" alt="Profile Icon" className="profile-image" />
       <h8>Profilo utente</h8>
-      <button class="close-button" onClick={goHome}>✖</button>
       <div className="profile-details">
         <p><strong>Username: </strong> {username}</p>
         <p><strong>Password: </strong>
         <span style={{ display: 'flex', alignItems: 'center' }}>
-            {passwordVisible ? password : '********'} {/* Mostra o nascondi la password */}
+            {passwordVisible ? password : '********'} 
             <span onClick={togglePasswordVisibility} style={{ cursor: 'pointer', marginLeft:'0px' }}>
-              {passwordVisible ? <FaEyeSlash /> : <FaEye />} {/* Mostra l'icona giusta */}
+              {passwordVisible ? <FaEyeSlash /> : <FaEye />} 
             </span>
           </span>
         </p>
       </div>
       <button className="logout-button" onClick={handleLogout}>Logout</button>
     </div>
+    </div>
+
+
+
+
+   
   );
 
 

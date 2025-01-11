@@ -1,115 +1,111 @@
-.wrapper {
-
+.wrapper-forgotpass {
     position: relative;
-    width: 1200px; /* Aumentata larghezza */
-    height: auto;
-    background: #BFD0FD;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
-    overflow: hidden;
-}
-
-
-.wrapper-forgotpass
-{
-    position: relative;
-    width: 1150px; /* Aumentata larghezza */
-    height: auto;
-    background: #BFD0FD;
-    border-radius: 10px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombra per evidenziarlo */
-    overflow: hidden;
-
-}
-
-.wrapper .form-box
-{
-    width: 100%;
-    padding: 40px;
-}
-
-form h8
-{
-    font-size: 28px;
-    text-align: center;
-    margin-top: 90px; /* Aggiunto più spazio sopra */
-    margin-bottom: 20px; /* Aggiunto più spazio sotto */
-    position: relative;
-    top: -60px; /* Puoi regolare questo valore se necessario */
-    font-weight: bold; /* Rende il testo grassetto */
-    font-family: 'Arial', sans-serif; /* Lo stesso font di h1 */
-
-}
-
-
-
-form .input-boxforgot
-{
-    position:relative;
-    width: 600px;
-    height: 60px;
-    margin:10px 0;
-    
-}
-
-
-.input-boxforgot input
-{
-    margin-top: -25px;
-    width:100%;
-    height:50%;
-    background: transparent;
-    border:none;
-    outline: none;
-    border: 2px solid rgba(255,255,255, .1);
-    border-radius: 40px;
-    font-size: 16px;
-    color: black;
-    padding:20px 45px 20px 20px;
+    right:60px;
+    max-width: 1200px;
+    width: 140%;
+    height: 460px;
+    margin: 50px auto;
+    padding: 20px;
     background: #fff;
- 
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
 }
 
-.input-boxforgot input::placeholder
-{
-    color: black;
+form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.input-boxforgot .icon
-{
-    position: absolute;
-    right: 15px; 
-    top: 30%; 
-    translate: 0 -80%;
+form h8 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 17px;
+    margin-bottom: 20px;
+    color: #2D4275;
+    text-align: center;
+}
+
+form .input-boxforgot {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 15px 0;
+}
+
+.input-boxforgot input {
+    width: 100%;
+    height: 50px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 10px 45px 10px 15px;
     font-size: 16px;
+    background: #f9f9f9;
+    color: #333;
+    transition: all 0.3s ease;
 }
 
+.input-boxforgot .icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #aaa;
+}
+
+.input-boxforgot input:focus {
+    border-color: #2D4275;
+    background: #fff;
+    box-shadow: 0 0 5px rgba(45, 66, 117, 0.2);
+}
 
 .buttonforgot-container {
-    display: flex;  /* Usa flexbox per disporre gli elementi orizzontalmente */
-    justify-content: center;  /* Spazio tra i bottoni, puoi anche usare `center` se li vuoi centrati */
-    gap: 10px;  /* Distanza tra i due bottoni */
+    display: flex;
+    justify-content: center;
+    gap: 15px;
     margin-top: 50px;
     margin:20px 0 20px;
 }
 
-.buttonforgot-container button {
-    flex: none; 
-    width: 180px;
-    height: 30px;
-    border:none;
-    outline:none;
-    border-radius: 40px;
-    box-shadow: 0 0 10px rgba(0,0,0, .1);
-    cursor: pointer;
+form .buttonforgot-container button {
+    flex: none;
+    width: 140px;
+    max-width: 200px;
+    padding: 7px 12px;
     font-size: 16px;
     color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+form .buttonforgot-container button:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .confirm-button {
-    background: #2D4275;  /* Colore del bottone conferma */
+    background: #2D4275;
 }
 
 .cancel-button {
-    background: #7F8FB8;  /* Colore del bottone annulla */
+    background: #7F8FB8;
+}
+
+@media (max-width: 768px) {
+    .wrapper-forgotpass {
+        padding: 15px;
+        margin: 20px auto;
+    }
+
+    form h8 {
+        font-size: 23px;
+    }
+
+    form .input-boxforgot {
+        width: 80%;
+    }
 }
