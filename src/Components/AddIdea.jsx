@@ -6,6 +6,9 @@ import { AuthContext } from '../AuthContext';
 import axios from "axios";
 import ReactQuill from 'react-quill'; 
 import 'react-quill/dist/quill.snow.css';
+import TurndownService from 'turndown';
+
+
 
 function AddIdea() {
   const navigate = useNavigate();
@@ -25,17 +28,29 @@ function AddIdea() {
 
   async function addidea(event) {
     event.preventDefault();
-
+  
     if (!username) {
       alert("Devi essere loggato per aggiungere un'idea.");
       return;
     }
-
+  
     try {
+     // const plainTextDescrizione = descrizione.replace(/<[^>]+>/g, '').trim(); // Rimuove i tag HTML
+
+      const turndownService = new TurndownService();
+      turndownService.addRule('preserveLinks', {
+        filter: ['a'],
+        replacement: (content, node) => `[${content}](${node.getAttribute('href')})`
+      });
+  
+      const markdownDescrizione = turndownService.turndown(descrizione); // Converte HTML in Markdown
+
       await axios.put(`http://localhost:8080/idea/add/${username}`, {
         titolo: titolo,
-        descrizione: descrizione, 
+        //descrizione: plainTextDescrizione, // Invia solo testo pulito
+        descrizione:markdownDescrizione,
       });
+  
       alert("Idea aggiunta correttamente!");
       handleReset();
     } catch (err) {
@@ -43,6 +58,7 @@ function AddIdea() {
       console.error(err);
     }
   }
+  
 
   const countVisibleCharacters = (value) => {
     const plainText = value.replace(/<[^>]+>/g, ''); 
