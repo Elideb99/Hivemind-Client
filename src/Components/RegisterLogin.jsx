@@ -16,7 +16,7 @@ function RegisterLogin() {
     const [usernamelogin, setUsernameLogin] = useState("");
     const [passwordlogin, setPasswordLogin] = useState("");
     const navigate = useNavigate();
-    const { login } = useContext(AuthContext); // Usa il contesto
+    const { login } = useContext(AuthContext); 
 
     const toggleForm = () => {
         setIsRegistering(!isRegistering);
@@ -35,9 +35,21 @@ function RegisterLogin() {
                 password: password,
             });
             alert("Utente registrato correttamente!");
+            setIsRegistering(false);
             
         } catch (err) {
-            alert(err);
+            if (err.response) {
+                if (err.response.status === 409) {
+                    alert("Utente già registrato. Prova con un'altra email.");
+                } else if (err.response.status === 400) {
+                    alert("Email, password e username sono obbligatori!");
+                } else {
+                    alert("Errore durante la registrazione. Riprova più tardi.");
+                }
+            } else {
+                console.error(err);
+                alert("Errore di connessione al server.");
+            }
         }
     };
 

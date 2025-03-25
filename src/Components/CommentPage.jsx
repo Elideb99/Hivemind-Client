@@ -4,7 +4,14 @@ import React, { useState, useEffect, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from "axios";
 import { AuthContext } from '../AuthContext';
+import { marked } from 'marked';
 
+   // Funzione per convertire il Markdown in HTML
+   const renderMarkdown = (markdownText) => {
+    return { __html: marked(markdownText) }; // Usa marked per convertire il commento in HTML
+  };
+
+  
 function CommentPage() {
   const location = useLocation();
   const { titolo, descrizione } = location.state;
@@ -28,12 +35,12 @@ function CommentPage() {
           throw new Error('Errore nel recupero dei commenti');
         }
         const data = await response.json();
-        setComments(data); // Salva i commenti nello stato
+        setComments(data); 
       } catch (error) {
         console.error('Errore:', error);
         setError('Impossibile caricare i commenti.');
       } finally {
-        setLoading(false); // Aggiorna lo stato di caricamento
+        setLoading(false); 
       }
     };
 
@@ -43,32 +50,31 @@ function CommentPage() {
   async function addComment(event) {
     event.preventDefault();
 
-    // Controlla se lo username è presente
+    
     if (!username) {
       alert("Devi essere loggato per aggiungere un commento");
       return;
     }
 
-    // Controlla che il commento non sia vuoto
     if (!newComment.trim()) {
       alert("Il commento non può essere vuoto");
       return;
     }
 
     try {
-      // Effettua la richiesta al backend
+
+      const markdownComment = newComment;
+
       await axios.put(`http://localhost:8080/commento/add/${titolo}`, {
-        testo: newComment, // Testo del nuovo commento
-        autore: username,  // Username dell'utente
+        testo: markdownComment, 
+        autore: username, 
       });
 
-      // Aggiorna la lista dei commenti localmente
       setComments((prevComments) => [
         ...prevComments,
         { testo: newComment, autore: username },
       ]);
 
-      // Resetta il campo del nuovo commento
       setNewComment("");
       alert("Commento aggiunto correttamente!");
 
@@ -77,6 +83,8 @@ function CommentPage() {
       console.error(err);
     }
   }
+
+ 
 
   return (
     <>
@@ -91,9 +99,9 @@ function CommentPage() {
 
       <div className="idea-details">
         <p><strong>Titolo:</strong> {titolo}</p>
-        <p><strong>Descrizione:</strong> {descrizione}</p>
+        <div className="description-container">
+          <strong>Descrizione:</strong> <span dangerouslySetInnerHTML={renderMarkdown(descrizione)}></span></div>
         <p><strong>By:</strong> {username}</p>
-
         <div className="comment-box-container">
           <textarea
             className="comment-box"
@@ -132,3 +140,6 @@ function CommentPage() {
 }
 
 export default CommentPage;
+
+
+

@@ -4,7 +4,7 @@ import './ProfilePage.css';
 import { AuthContext } from '../AuthContext';
 import { useLocation } from 'react-router-dom';
 import { useNavigate } from 'react-router-dom';
-import { FaEye, FaEyeSlash } from 'react-icons/fa'; // Importa le icone
+import { FaEye, FaEyeSlash } from 'react-icons/fa'; 
 
 
 

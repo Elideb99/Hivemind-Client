@@ -4,6 +4,7 @@ body, html {
   width: 100%;
 }
 
+
 .top-barcomment {
   width: 100vw;
   height: 60px;
@@ -99,6 +100,14 @@ titolop {
   min-height: 200px;
   overflow: hidden;
 }
+
+.description-container {
+  display: flex;
+  align-items: center;
+  gap: 5px; 
+  flex-wrap: wrap; 
+}
+
 
 .content {
   flex: 1;

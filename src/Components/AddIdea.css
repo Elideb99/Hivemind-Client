@@ -209,7 +209,6 @@ body, html {
   }
 }
 
-/* Editor container */
 .ql-container {
   font-size: 16px; 
   line-height: 1.5; 
@@ -220,19 +219,16 @@ body, html {
   border-radius: 5px; 
 }
 
-/* Editor focus */
 .ql-container.ql-snow {
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
 }
 
-/* Toolbar customization */
 .ql-toolbar {
   background-color: #f5f5f5; 
   border: 1px solid #ddd;
   border-radius: 5px;
 }
 
-/* Placeholder style */
 .ql-editor::before {
   color: #aaa; 
   font-style: italic;

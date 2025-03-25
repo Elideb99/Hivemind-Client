@@ -35,7 +35,6 @@ function AddIdea() {
     }
   
     try {
-     // const plainTextDescrizione = descrizione.replace(/<[^>]+>/g, '').trim(); // Rimuove i tag HTML
 
       const turndownService = new TurndownService();
       turndownService.addRule('preserveLinks', {
@@ -47,7 +46,6 @@ function AddIdea() {
 
       await axios.put(`http://localhost:8080/idea/add/${username}`, {
         titolo: titolo,
-        //descrizione: plainTextDescrizione, // Invia solo testo pulito
         descrizione:markdownDescrizione,
       });
   

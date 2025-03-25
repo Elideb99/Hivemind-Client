@@ -25,21 +25,35 @@ function ForgotPass() {
     {
         event.preventDefault();
         try{
-            await axios.put("http://localhost:8080/forgotpass",
+            const response= await axios.put("http://localhost:8080/forgotpass",
             {
                 email : email,
                 password: password,
             });
 
-            alert("Password modificata correttamente!");
-            navigate('/registerlogin');
-
+            if (response.status === 200) {
+                alert("Password modificata correttamente!");
+                navigate('/registerlogin'); // Torna alla pagina di login
+            }
 
 
         } catch(err)
         {
-            alert(err);
+            if (err.response) {
+                // Gestione degli errori restituiti dal backend
+                if (err.response.status === 400) {
+                    alert("Errore: Email e password sono obbligatorie.");
+                } else if (err.response.status === 404) {
+                    alert("Errore: Nessun account trovato con questa email.");
+                } else {
+                    alert("Si è verificato un errore. Riprova più tardi.");
+                }
+            } else {
+                alert("Errore di connessione al server.");
+            }
+            console.error(err);
         }
+        
     }
   
 

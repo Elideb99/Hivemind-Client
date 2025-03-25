@@ -5,6 +5,11 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../AuthContext';
 import React from 'react';
 
+import { marked } from 'marked';
+
+const renderMarkdown = (markdown) => {
+  return { __html: marked(markdown) };
+};
 
 
 
@@ -20,13 +25,13 @@ function Home() {
   const currentItems = ideas.slice(indexOfFirstItem, indexOfLastItem);
   const { user } = useContext(AuthContext);
 
-  const [menuVisible, setMenuVisible] = useState(false); // Stato per il menu a tendina
+  const [menuVisible, setMenuVisible] = useState(false); 
   const toggleMenu = () => setMenuVisible((prev) => !prev);
 
 
 
 
-  // Funzioni per cambiare pagina
+  
   const nextPage = () => {
     if (currentPage < Math.ceil(ideas.length / itemsPerPage)) {
       setCurrentPage(currentPage + 1);
@@ -49,12 +54,9 @@ const goToProfile=() =>
 
   if (user) {
     navigate('/profilepage', {
-      state: user, // Passa i dati del contesto
+      state: user,
     });
-} /*else {
-  alert('Devi essere loggato per accedere al profilo.');
-  navigate('/login'); // Reindirizza al login se non autenticato
-}*/
+}
 }
 
 const handleComment=(idea) => {
@@ -68,12 +70,11 @@ const handleFilterChange = (filterType) => {
  
   let url = '';
     if (filterType === 'popular') {
-      url = 'http://localhost:8080/popular'; // URL per ottenere le idee popolari
+      url = 'http://localhost:8080/popular'; 
     } else if (filterType === 'unpopular') {
-      url = 'http://localhost:8080/unpopular'; // URL per ottenere le idee impopolari
+      url = 'http://localhost:8080/unpopular'; 
     }
 
-    // Chiamata al backend per ottenere le idee filtrate
     fetch(url)
       .then((response) => {
         if (!response.ok) {
@@ -81,10 +82,10 @@ const handleFilterChange = (filterType) => {
         }
         return response.json();
       })
-      .then((data) => setIdeas(data)) // Aggiorna lo stato con i dati ricevuti
+      .then((data) => setIdeas(data)) 
       .catch((error) => console.error('Errore:', error));
 
-  setMenuVisible(false); // Nascondi il menu dopo il clic
+  setMenuVisible(false);
   
 
 
@@ -105,10 +106,9 @@ const handleLike = (titolo) => {
       return response.json();
     })
     .then((updatedIdea) => {
-      // Aggiorna lo stato delle idee
       setIdeas((prevIdeas) =>
         prevIdeas.map((idea) =>
-          idea.titolo === titolo ? { ...idea, likes: updatedIdea.likes } // Aggiorna solo il campo necessario
+          idea.titolo === titolo ? { ...idea, likes: updatedIdea.likes } 
           : idea
         )
       );
@@ -130,10 +130,9 @@ const handleDislike = (titolo) => {
       return response.json();
     })
     .then((updatedIdea) => {
-      // Aggiorna lo stato delle idee
       setIdeas((prevIdeas) =>
         prevIdeas.map((idea) =>
-          idea.titolo === titolo ? { ...idea, dislikes: updatedIdea.dislikes } // Aggiorna solo il campo necessario
+          idea.titolo === titolo ? { ...idea, dislikes: updatedIdea.dislikes } 
           : idea
         )
       );
@@ -144,14 +143,14 @@ const handleDislike = (titolo) => {
 
 
 useEffect(() => {
-  fetch('http://localhost:8080/ideadto/get-all') // Cambia con l'URL del tuo backend
+  fetch('http://localhost:8080/ideadto/get-all') 
     .then((response) => {
       if (!response.ok) {
         throw new Error('Errore nel recupero delle idee');
       }
       return response.json();
     })
-    .then((data) => setIdeas(data)) // Imposta lo stato con i dati ricevuti
+    .then((data) => setIdeas(data)) 
     .catch((error) => console.error('Errore:', error));
 }, []);
 
@@ -189,7 +188,7 @@ return (
       />
       <div className="idea-content">
         <h3 className="idea-title">{idea.titolo}</h3>
-        <p className="idea-description">{idea.descrizione}</p>
+        <p className="idea-description" dangerouslySetInnerHTML={renderMarkdown(idea.descrizione)}></p>
         <p className="idea-username">By: {idea.username}</p>
 
         
